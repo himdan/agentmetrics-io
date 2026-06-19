@@ -1,0 +1,38 @@
+doctrine:
+    dbal:
+        url: '%env(DATABASE_URL)%'
+        profiling_collect_backtrace: '%kernel.debug%'
+        use_savepoints: true
+    orm:
+        auto_generate_proxy_classes: true
+        enable_lazy_ghost_objects: true
+        report_fields_where_declared: true
+        validate_xml_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: false
+        mappings:
+            Identity:
+                type: xml
+                dir: '%kernel.project_dir%/src/Context/Identity/Infrastructure/Doctrine'
+                prefix: 'App\Context\Identity\Domain'
+            Integration:
+                type: xml
+                dir: '%kernel.project_dir%/src/Context/Integration/Infrastructure/Doctrine'
+                prefix: 'App\Context\Integration\Domain'
+            Ingestion:
+                type: xml
+                dir: '%kernel.project_dir%/src/Context/Ingestion/Infrastructure/Doctrine'
+                prefix: 'App\Context\Ingestion\Domain'
+            Analytics:
+                type: xml
+                dir: '%kernel.project_dir%/src/Context/Analytics/Infrastructure/Doctrine'
+                prefix: 'App\Context\Analytics\Domain'
+            ProjectManagement:
+                type: xml
+                dir: '%kernel.project_dir%/src/Context/ProjectManagement/Infrastructure/Doctrine'
+                prefix: 'App\Context\ProjectManagement\Domain'
+
+when@test:
+    doctrine:
+        dbal:
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'

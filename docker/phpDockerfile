@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+
+FROM php:8.2-fpm-alpine AS builder
+
+RUN apk add --no-cache \
+        git \
+        unzip \
+        libzip-dev \
+        postgresql-dev \
+        gcc \
+        g++ \
+        make \
+        autoconf \
+        linux-headers \
+    && pecl install apcu \
+    && docker-php-ext-install -j$(nproc) \
+        pdo_pgsql \
+        intl \
+        zip \
+        opcache \
+    && docker-php-ext-enable apcu \
+    && apk del --purge gcc g++ make autoconf linux-headers
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN chmod +x /usr/bin/composer
+
+FROM php:8.2-fpm-alpine AS runtime
+
+RUN apk add --no-cache \
+        postgresql-libs \
+        libzip \
+        icu-libs
+
+COPY --from=builder /usr/local/lib/php/extensions /usr/local/lib/php/extensions
+COPY --from=builder /usr/local/etc/php/conf.d /usr/local/etc/php/conf.d
+COPY --from=builder /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/app
+
+USER www-data
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s \
+    CMD php-fpm -t || exit 1

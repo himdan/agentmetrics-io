@@ -1,0 +1,28 @@
+api_platform:
+    title: 'Agentmetrics API'
+    version: '1.0.0'
+    show_webby: false
+    defaults:
+        stateless: true
+        cache_headers:
+            max_age: 0
+            shared_max_age: 0
+            vary: ['Authorization']
+        pagination:
+            enabled: true
+            items_per_page: 50
+        extra_properties:
+            standard_put: true
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Context/Identity/Infrastructure/ApiPlatform/resources.yaml'
+            - '%kernel.project_dir%/src/Context/Integration/Infrastructure/ApiPlatform/resources.yaml'
+            - '%kernel.project_dir%/src/Context/Ingestion/Infrastructure/ApiPlatform/resources.yaml'
+            - '%kernel.project_dir%/src/Context/ProjectManagement/Infrastructure/ApiPlatform/resources.yaml'
+    messenger:
+        enabled: true
+    swagger:
+        api_keys:
+            JWT:
+                name: Authorization
+                type: header

@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.gitkeep
+AGENTS.md
+README.md
+features/
+docker-data/
+app/var/
+app/vendor/
+app/.env.local
+app/.php-cs-fixer.php
+app/.php-cs-fixer.cache
+front/node_modules/
+front/dist/
+front/.angular/

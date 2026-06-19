@@ -1,1 +1,27 @@
+###> symfony/framework-bundle ###
+/app/.env.local
+/app/.env.local.php
+/app/.env.*.local
+/app/config/secrets/prod/prod.decrypt.private.php
+/app/public/bundles/
+/app/var/
+/app/vendor/
+/app/compose*.yaml
+/app/bin/.phpunit/
+/app/.phpunit.result.dat
+###< symfony/framework-bundle ###
 
+###> friendsofphp/php-cs-fixer ###
+/app/.php-cs-fixer.php
+/app/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> docker ###
+/docker-data/
+###< docker ###
+
+###> node ###
+/front/node_modules/
+/front/dist/
+/front/.angular/
+###< node ###

@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+
+FROM node:20-alpine
+
+RUN apk add --no-cache git \
+    && npm install -g @angular/cli
+
+WORKDIR /var/www/front
+
+EXPOSE 4200
+
+USER node
+
+CMD ["sh", "-c", "if [ -d node_modules ] && [ -f angular.json ]; then npx ng serve --host 0.0.0.0 --poll 2000 --disable-host-check; else echo 'Run: docker compose exec angular ng new .'; tail -f /dev/null; fi"]

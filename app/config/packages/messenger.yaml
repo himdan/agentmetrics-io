@@ -1,0 +1,30 @@
+framework:
+    messenger:
+        transports:
+            async:
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    vhost: /
+                    exchange:
+                        name: messages
+                        type: direct
+                    queues:
+                        messages: ~
+                retry_strategy:
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+                    max_delay: 60000
+
+        routing:
+            'App\Context\Integration\Application\Command\*': async
+            'App\Context\Ingestion\Application\Command\*': async
+            'App\Context\Analytics\Application\Command\*': async
+
+        default_bus: messenger.bus.command
+
+        buses:
+            messenger.bus.command:
+                middleware:
+                    - doctrine_transaction
+            messenger.bus.query: ~

@@ -1,0 +1,12 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    http_method_override: false
+    handle_all_throwables: true
+    trusted_hosts: ~
+    trusted_proxies: '127.0.0.1'
+    php_errors:
+        log: true
+    session:
+        enabled: false
+    uid:
+        default_uuid_version: 7

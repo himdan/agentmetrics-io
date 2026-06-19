@@ -15,7 +15,7 @@ Telemetry + analytics platform for AI-assisted software development. Answers: ho
 | Identity | Keycloak (OIDC) |
 | Async transport | RabbitMQ |
 | API auth | JWT (Keycloak, SPA + PKCE flow) |
-| Frontend | Angular SPA (in `frontend/`) |
+| Frontend | Angular SPA (in `front/`) |
 | Git storage | Bare repos cached in `var/repos/` |
 | Linter | PHP-CS-Fixer |
 | Runtime | Docker Compose |
@@ -66,13 +66,14 @@ Self-signed SSL cert generated on container start via `openssl req -x509 ...`. H
 
 | Service | Command | Notes |
 |---|---|---|
-| `nginx` | Serve + proxy | Single entrypoint, cert generation entrypoint |
-| `php` | PHP-FPM | Symfony app |
-| `worker` | `messenger:consume async -vv` | Same image as `php` |
-| `scheduler` | Cron daemon | Dispatches scheduled pull commands |
-| `postgres` | postgres:16 | Primary database |
-| `keycloak` | Keycloak OIDC | Identity provider |
-| `rabbitmq` | rabbitmq:3-management | Async transport + management UI |
+| `nginx` | `docker/nginx/entrypoint.sh` | Single entrypoint, cert generation entrypoint |
+| `php` | `docker/phpDockerfile` | Symfony PHP-FPM (app/) |
+| `worker` | `docker/phpDockerfile` | `messenger:consume async -vv` |
+| `scheduler` | `docker/phpDockerfile` | Cron daemon (`crond -f`) |
+| `angular` | `docker/angularDockerfile` | Angular dev server (`front/`) |
+| `postgres` | postgres:16-alpine | Primary database |
+| `keycloak` | quay.io/keycloak/keycloak:25.0 | OIDC identity provider |
+| `rabbitmq` | rabbitmq:3-management-alpine | Async transport + management UI |
 
 ## Data flow
 
@@ -97,13 +98,14 @@ Cron (scheduler) ──▶ messenger:dispatch (PullIntegrationDataCommand) ▶ R
 
 ## Git conventions (from .gitignore)
 
-- `.env.local` — local overrides (gitignored)
-- `config/secrets/prod/` — production secrets (gitignored)
-- `var/` — cache, logs, bare repos (gitignored)
-- `vendor/` — PHP dependencies (gitignored)
-- `public/bundles/` — built assets (gitignored)
+- `app/.env.local` — local overrides (gitignored)
+- `app/config/secrets/prod/` — production secrets (gitignored)
+- `app/var/` — cache, logs, bare repos (gitignored)
+- `app/vendor/` — PHP dependencies (gitignored)
+- `app/public/bundles/` — built assets (gitignored)
+- `app/.php-cs-fixer.php` / `app/.php-cs-fixer.cache` — formatter config/cache (gitignored)
 - `docker-data/` — Docker volume data (gitignored)
-- `.php-cs-fixer.php` / `.php-cs-fixer.cache` — formatter config/cache (gitignored)
+- `front/node_modules/` / `front/dist/` / `front/.angular/` — Angular build output (gitignored)
 
 ## Non-functional
 
@@ -116,11 +118,25 @@ Cron (scheduler) ──▶ messenger:dispatch (PullIntegrationDataCommand) ▶ R
 | **Observability** | Monolog structured logs, health endpoint, RabbitMQ management UI |
 | **Reliability** | Retry → dead-letter queue; idempotent ingestion |
 
+## Dev commands (all in Docker)
+
+| Task | Command |
+|---|---|
+| Build images | `docker compose build` |
+| Start all services | `docker compose up -d` |
+| Install PHP deps | `docker compose run --rm php composer install` |
+| Install JS deps | `docker compose run --rm angular npm ci` |
+| Run migrations | `docker compose exec php bin/console doctrine:migrations:migrate` |
+| Symfony console | `docker compose exec php bin/console <command>` |
+| PHP-CS-Fixer | `docker compose exec php php vendor/bin/php-cs-fixer fix` |
+| Run tests | `docker compose exec php php vendor/bin/phpunit` |
+| Angular CLI | `docker compose exec angular ng <command>` |
+| Container shell | `docker compose exec php sh` or `docker compose exec angular sh` |
+| Service logs | `docker compose logs -f <service>` |
+
 ## TBD (fill in as code lands)
 
-- Exact `composer` / `npm` / `php bin/console` commands
-- PHP-CS-Fixer config and lint command
-- PHPUnit config and test execution commands (unit vs integration vs functional)
-- Angular CLI commands for dev/build
+- PHP-CS-Fixer config file (`.php-cs-fixer.dist.php` in app/)
+- PHPUnit config (in app/)
 - Keycloak realm/client config export
 - CI workflow definition

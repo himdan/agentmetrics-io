@@ -12,7 +12,7 @@ Answers how much code is AI-generated, whether AI improves or regresses producti
 | Database | PostgreSQL |
 | Identity | Keycloak (OIDC, SPA + PKCE) |
 | Async | RabbitMQ |
-| Frontend | Angular SPA (`frontend/`) |
+| Frontend | Angular SPA (`front/`) |
 | Runtime | Docker Compose ([details](features/08-deployment/README.md)) |
 
 See [AGENTS.md](AGENTS.md) for full stack, conventions, and per-context directory layout.
@@ -20,15 +20,26 @@ See [AGENTS.md](AGENTS.md) for full stack, conventions, and per-context director
 ## Project structure
 
 ```
+app/                 # Symfony backend
+├── src/             # DDD code (Context/ per bounded context)
+├── config/          # Symfony config (packages/, routes/)
+├── public/          # Front controller (index.php)
+└── ...
+
+front/               # Angular SPA
+├── src/
+├── angular.json
+└── ...
+
+docker/              # Docker images and configs
+├── phpDockerfile
+├── angularDockerfile
+└── nginx/
+
 features/            # Full specification (start here)
-├── 01-requirements/ # Personas, use cases, KPI catalog
-├── 02-architecture/ # System context, Docker topology, Nginx routing
-├── 03-domain/       # Bounded contexts, ERD, aggregate boundaries
-├── 04-flows/        # CQRS pipeline, webhook + pull ingestion
-├── 05-integrations/ # GitHub OAuth, multi-provider pattern
-├── 06-security/     # Keycloak IAM, token encryption
-├── 07-api/          # API Platform resource definitions, endpoint catalog
-└── 08-deployment/   # Docker Compose services, SSL, environment
+├── 01-requirements/
+├── ...
+└── 09-branching/
 
 AGENTS.md            # Instruction file for AI coding agents
 ```
@@ -36,8 +47,8 @@ AGENTS.md            # Instruction file for AI coding agents
 ## Getting started
 
 ```bash
-docker compose up -d postgres rabbitmq keycloak
-docker compose up -d php worker scheduler nginx
+docker compose build
+docker compose up -d
 docker compose exec php bin/console doctrine:migrations:migrate
 ```
 
@@ -45,4 +56,4 @@ See [Deployment](features/08-deployment/README.md) for full service topology and
 
 ## State
 
-Repository scaffold — `.gitignore` only. Specification documented in `features/`. Ready for code generation.
+Repository scaffold — Docker Compose, Symfony skeleton, DDD directory tree, Angular scaffold. Specification documented in `features/`. Ready for code generation.
