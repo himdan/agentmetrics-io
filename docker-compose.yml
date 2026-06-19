@@ -107,13 +107,31 @@ services:
       retries: 5
     networks:
       - app
+  
+  postgres_keycloak:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: password
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_keycloak_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d keycloak"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - app
 
   keycloak:
     image: quay.io/keycloak/keycloak:25.0
     command: ["start-dev", "--import-realm"]
     environment:
       KC_DB: postgres
-      KC_DB_URL_HOST: postgres
+      KC_DB_URL_HOST: postgres_keycloak
       KC_DB_URL_PORT: 5432
       KC_DB_URL_DATABASE: keycloak
       KC_DB_USERNAME: app
@@ -150,6 +168,7 @@ services:
 
 volumes:
   postgres_data:
+  postgres_keycloak_data:
 
 networks:
   app:
