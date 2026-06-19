@@ -21,7 +21,11 @@ class OrganizationItemProvider implements ProviderInterface
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): ?object
     {
-        $id = UuidV7::fromString($uriVariables['id']);
+        try {
+            $id = UuidV7::fromString($uriVariables['id']);
+        } catch (\InvalidArgumentException) {
+            return null;
+        }
 
         return $this->handle(new GetOrganizationQuery($id));
     }

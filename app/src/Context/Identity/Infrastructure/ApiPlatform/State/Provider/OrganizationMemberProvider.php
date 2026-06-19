@@ -21,7 +21,11 @@ class OrganizationMemberProvider implements ProviderInterface
 
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
     {
-        $id = UuidV7::fromString($uriVariables['organizationId']);
+        try {
+            $id = UuidV7::fromString($uriVariables['organizationId']);
+        } catch (\InvalidArgumentException) {
+            return [];
+        }
 
         return $this->handle(new ListOrganizationMembersQuery($id));
     }

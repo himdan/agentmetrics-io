@@ -30,7 +30,7 @@ class OrganizationApiTest extends FunctionalTestCase
 
     public function testGetOrganizationReturns404ForUnknown(): void
     {
-        $result = $this->jsonRequest('GET', '/organizations/00000000-0000-0000-0000-000000000000');
+        $result = $this->jsonRequest('GET', '/organizations/00000000-0000-7000-8000-000000000000');
 
         $this->assertSame(404, $result['status']);
     }
@@ -38,10 +38,16 @@ class OrganizationApiTest extends FunctionalTestCase
     public function testDeleteOrganization(): void
     {
         $createResult = $this->jsonRequest('POST', '/organizations', ['name' => 'To Delete']);
+        if (201 !== $createResult['status']) {
+            fwrite(STDERR, PHP_EOL . 'CREATE FAILED: ' . ($createResult['content']['hydra:description'] ?? json_encode($createResult['content'])) . PHP_EOL);
+        }
         $id = $createResult['content']['id'] ?? null;
         $this->assertNotNull($id);
 
         $result = $this->jsonRequest('DELETE', '/organizations/'.$id);
+        if (204 !== $result['status']) {
+            fwrite(STDERR, PHP_EOL . 'DELETE FAILED: ' . ($result['content']['hydra:description'] ?? json_encode($result['content'])) . PHP_EOL);
+        }
 
         $this->assertSame(204, $result['status']);
     }

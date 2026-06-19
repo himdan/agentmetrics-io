@@ -4,12 +4,13 @@ namespace App\Tests\Integration\Context\Identity;
 
 use App\Context\Identity\Application\Command\CreateOrganizationCommand;
 use App\Context\Identity\Application\Command\Handler\CreateOrganizationHandler;
-use App\Context\Identity\Application\Command\Handler\ListOrganizationsHandler;
+use App\Context\Identity\Application\Query\Handler\ListOrganizationsHandler;
 use App\Context\Identity\Application\Query\ListOrganizationsQuery;
 use App\Context\Identity\Domain\OrganizationMemberRepositoryInterface;
 use App\Context\Identity\Domain\OrganizationRepositoryInterface;
 use App\Context\Identity\Domain\UserRepositoryInterface;
 use App\Tests\Integration\IntegrationTestCase;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 
 class OrganizationIntegrationTest extends IntegrationTestCase
 {
@@ -47,6 +48,8 @@ class OrganizationIntegrationTest extends IntegrationTestCase
         $handler = new CreateOrganizationHandler($orgRepo, $userRepo, $memberRepo);
 
         $handler->__invoke(new CreateOrganizationCommand('Unique', 'kc-u1', 'a@b.com', 'A'));
+
+        $this->expectException(UniqueConstraintViolationException::class);
         $handler->__invoke(new CreateOrganizationCommand('Unique', 'kc-u2', 'b@b.com', 'B'));
     }
 }

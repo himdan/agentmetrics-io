@@ -11,6 +11,9 @@ services:
     _defaults:
         autowire: true
         autoconfigure: true
+        bind:
+            $queryBus: '@messenger.bus.query'
+            $commandBus: '@messenger.bus.command'
 
     App\:
         resource: '../src/'

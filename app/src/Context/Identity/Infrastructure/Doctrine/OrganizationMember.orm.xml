@@ -12,7 +12,7 @@
         <many-to-one field="user" target-entity="App\Context\Identity\Domain\User">
             <join-column name="user_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
         </many-to-one>
-        <field name="role" type="string" column="role" length="20"/>
+        <field name="role" type="string" column="role" length="20" enum-type="App\Context\Identity\Domain\OrganizationMemberRole"/>
         <field name="createdAt" type="datetime_immutable" column="created_at"/>
         <unique-constraints>
             <unique-constraint columns="organization_id,user_id" name="uniq_org_member"/>

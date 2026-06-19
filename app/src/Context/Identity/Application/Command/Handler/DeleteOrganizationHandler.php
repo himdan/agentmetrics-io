@@ -21,9 +21,9 @@ class DeleteOrganizationHandler
             throw new \RuntimeException('Organization not found');
         }
 
-        $memberCount = $this->memberRepository->countByOrganization($organization);
-        if ($memberCount > 0) {
-            throw new \RuntimeException('Cannot delete organization with active members');
+        $members = $this->memberRepository->findByOrganization($organization);
+        foreach ($members as $member) {
+            $this->memberRepository->remove($member);
         }
 
         $this->organizationRepository->delete($organization);
