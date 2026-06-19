@@ -68,3 +68,6 @@ cc: ## Clear Symfony cache
 
 logs: ## Tail logs from all services
 	$(DOCKER_COMPOSE) logs -f
+
+ps: ## show all containers
+	docker ps --format 'table {{.Names}}\t\t{{.Status}}'
