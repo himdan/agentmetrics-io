@@ -13,6 +13,20 @@ security:
             security: false
 
         api:
-            pattern: ^/
+            pattern: ^/api/
             stateless: true
-            security: false
+            custom_authenticators:
+                - App\Shared\Infrastructure\Security\KeycloakAuthenticator
+
+    access_decision_manager:
+        strategy: affirmative
+
+    access_control:
+        - { path: ^/api$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/health, roles: PUBLIC_ACCESS }
+        - { path: ^/api/webhooks/, roles: PUBLIC_ACCESS }
+        - { path: ^/api, roles: ROLE_USER }
+
+    role_hierarchy:
+        ROLE_USER: ~
+        ROLE_ADMIN: ROLE_USER
