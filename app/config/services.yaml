@@ -1,9 +1,19 @@
 parameters:
 
 services:
+    ### Repository aliases (Domain interfaces → Infrastructure implementations)
+    App\Context\Identity\Domain\OrganizationRepositoryInterface:
+        alias: App\Context\Identity\Infrastructure\Repository\DoctrineOrganizationRepository
+    App\Context\Identity\Domain\UserRepositoryInterface:
+        alias: App\Context\Identity\Infrastructure\Repository\DoctrineUserRepository
+    App\Context\Identity\Domain\OrganizationMemberRepositoryInterface:
+        alias: App\Context\Identity\Infrastructure\Repository\DoctrineOrganizationMemberRepository
     _defaults:
         autowire: true
         autoconfigure: true
+        bind:
+            $queryBus: '@messenger.bus.query'
+            $commandBus: '@messenger.bus.command'
 
     App\:
         resource: '../src/'
@@ -11,22 +21,58 @@ services:
             - '../src/**/Domain/'
             - '../src/Kernel.php'
 
-    App\Context\Identity\Application\:
-        resource: '../src/Context/*/Application/'
+    ### Command handlers (registered on command bus)
+    App\Context\Identity\Application\Command\Handler\:
+        resource: '../src/Context/Identity/Application/Command/Handler/*'
         tags: ['messenger.message_handler']
 
-    App\Context\Integration\Application\:
-        resource: '../src/Context/*/Application/'
+    App\Context\Integration\Application\Command\Handler\:
+        resource: '../src/Context/Integration/Application/Command/Handler/*'
         tags: ['messenger.message_handler']
 
-    App\Context\Ingestion\Application\:
-        resource: '../src/Context/*/Application/'
+    App\Context\Ingestion\Application\Command\Handler\:
+        resource: '../src/Context/Ingestion/Application/Command/Handler/*'
         tags: ['messenger.message_handler']
 
-    App\Context\Analytics\Application\:
-        resource: '../src/Context/*/Application/'
+    App\Context\Analytics\Application\Command\Handler\:
+        resource: '../src/Context/Analytics/Application/Command/Handler/*'
         tags: ['messenger.message_handler']
 
-    App\Context\ProjectManagement\Application\:
-        resource: '../src/Context/*/Application/'
+    App\Context\ProjectManagement\Application\Command\Handler\:
+        resource: '../src/Context/ProjectManagement/Application/Command/Handler/*'
         tags: ['messenger.message_handler']
+
+    ### Query handlers (registered on query bus)
+    App\Context\Identity\Application\Query\Handler\:
+        resource: '../src/Context/Identity/Application/Query/Handler/*'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.query' }
+
+    App\Context\Integration\Application\Query\Handler\:
+        resource: '../src/Context/Integration/Application/Query/Handler/*'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.query' }
+
+    App\Context\Ingestion\Application\Query\Handler\:
+        resource: '../src/Context/Ingestion/Application/Query/Handler/*'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.query' }
+
+    App\Context\Analytics\Application\Query\Handler\:
+        resource: '../src/Context/Analytics/Application/Query/Handler/*'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.query' }
+
+    App\Context\ProjectManagement\Application\Query\Handler\:
+        resource: '../src/Context/ProjectManagement/Application/Query/Handler/*'
+        tags:
+            - { name: 'messenger.message_handler', bus: 'messenger.bus.query' }
+
+    ### Security services
+    App\Shared\Infrastructure\Security\KeycloakAuthenticator:
+        arguments:
+            $keycloakUrl: '%env(KEYCLOAK_URL)%'
+            $realm: '%env(KEYCLOAK_REALM)%'
+
+    App\Shared\Infrastructure\Security\Voter\OrganizationVoter:
+        tags: ['security.voter']

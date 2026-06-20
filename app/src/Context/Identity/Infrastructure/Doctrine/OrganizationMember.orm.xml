@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                                      https://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="App\Context\Identity\Domain\OrganizationMember" table="identity_organization_member">
+        <id name="id" type="uuid_v7" column="id"/>
+        <many-to-one field="organization" target-entity="App\Context\Identity\Domain\Organization">
+            <join-column name="organization_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+        <many-to-one field="user" target-entity="App\Context\Identity\Domain\User">
+            <join-column name="user_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+        <field name="role" type="string" column="role" length="20" enum-type="App\Context\Identity\Domain\OrganizationMemberRole"/>
+        <field name="createdAt" type="datetime_immutable" column="created_at"/>
+        <unique-constraints>
+            <unique-constraint columns="organization_id,user_id" name="uniq_org_member"/>
+        </unique-constraints>
+    </entity>
+
+</doctrine-mapping>

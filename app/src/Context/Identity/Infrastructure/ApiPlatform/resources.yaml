@@ -1,1 +1,54 @@
-resources: {}
+resources:
+  App\Context\Identity\Domain\Organization:
+    operations:
+      ApiPlatform\Metadata\GetCollection:
+        provider: App\Context\Identity\Infrastructure\ApiPlatform\State\Provider\OrganizationCollectionProvider
+      ApiPlatform\Metadata\Post:
+        processor: App\Context\Identity\Infrastructure\ApiPlatform\State\Processor\CreateOrganizationProcessor
+      ApiPlatform\Metadata\Get:
+        provider: App\Context\Identity\Infrastructure\ApiPlatform\State\Provider\OrganizationItemProvider
+      ApiPlatform\Metadata\Delete:
+        processor: App\Context\Identity\Infrastructure\ApiPlatform\State\Processor\DeleteOrganizationProcessor
+    properties:
+      id:
+        identifier: true
+        readable: true
+      name:
+        readable: true
+        writable: true
+      createdAt:
+        readable: true
+      updatedAt:
+        readable: true
+
+  App\Context\Identity\Domain\OrganizationMember:
+    operations:
+      ApiPlatform\Metadata\GetCollection:
+        uriTemplate: '/organizations/{organizationId}/members'
+        provider: App\Context\Identity\Infrastructure\ApiPlatform\State\Provider\OrganizationMemberProvider
+      ApiPlatform\Metadata\Post:
+        uriTemplate: '/organizations/{organizationId}/members'
+        processor: App\Context\Identity\Infrastructure\ApiPlatform\State\Processor\AddOrganizationMemberProcessor
+      ApiPlatform\Metadata\Delete:
+        uriTemplate: '/organizations/{organizationId}/members/{userId}'
+        processor: App\Context\Identity\Infrastructure\ApiPlatform\State\Processor\RemoveOrganizationMemberProcessor
+        uriVariables:
+          organizationId:
+            fromClass: App\Context\Identity\Domain\Organization
+            fromProperty: id
+          userId:
+            fromClass: App\Context\Identity\Domain\User
+            fromProperty: id
+    properties:
+      id:
+        identifier: true
+        readable: true
+      organization:
+        readable: true
+      user:
+        readable: true
+      role:
+        readable: true
+        writable: true
+      createdAt:
+        readable: true
