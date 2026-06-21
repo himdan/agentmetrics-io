@@ -4,7 +4,7 @@
 
 | Service | Image/Dockerfile | Port(s) | Command |
 |---|---|---|---|
-| `nginx` | nginx:alpine | 443, 80 | `docker/nginx/entrypoint.sh` |
+| `nginx` | nginx:alpine | 443, 80 | default nginx entrypoint |
 | `php` | `docker/phpDockerfile` | 9000 | PHP-FPM |
 | `worker` | `docker/phpDockerfile` | — | `messenger:consume async -vv` |
 | `scheduler` | `docker/phpDockerfile` | — | `crond -f` |
@@ -19,9 +19,11 @@
 docker/
 ├── phpDockerfile
 ├── angularDockerfile
+├── fpm/
+│   └── fpm.conf             # PHP-FPM pool config (listen 0.0.0.0:9000)
 └── nginx/
-    ├── default.conf         # server block with 4 location proxies
-    ├── entrypoint.sh        # SSL cert generation + nginx launch
+    ├── default.conf         # server blocks with internal backend + 4 location proxies
+    ├── ssl.sh               # SSL cert generation (run manually before compose up)
     └── ssl/
         ├── cert.pem         # generated
         └── key.pem          # generated
@@ -31,10 +33,13 @@ docker/
 
 - `listen 443 ssl http2`
 - `server_name agentmetrics.loc`
+- `resolver 127.0.0.11` (Docker DNS for variable-based proxy_pass)
 - `location /` → `proxy_pass http://angular:4200`
-- `location /api/` → `proxy_pass http://php:9000` + `rewrite ^/api(/.*)$ $1 break`
-- `location /auth/` → `proxy_pass http://keycloak:8080`
+- `location /backend/` → `proxy_pass http://127.0.0.1:8090` + `rewrite ^/backend(/.*)$ $1 break`
+- `location /bundles/` → `proxy_pass http://127.0.0.1:8090`
+- `location /auth/` → `proxy_pass http://keycloak:8080` (with WebSocket support)
 - `location /broker/` → `proxy_pass http://rabbitmq:15672` + `rewrite ^/broker(/.*)$ $1 break`
+- `server { listen 127.0.0.1:8090; }` internal backend that proxies to PHP-FPM (`fastcgi_pass php:9000`) via `index.php`
 - `server { listen 80; return 301 https://$host$request_uri; }`
 
 ## Volume mounts
@@ -45,25 +50,26 @@ docker/
 | `worker` | `./app` | `/var/www/app` | Symfony source |
 | `scheduler` | `./app` | `/var/www/app` | Symfony source |
 | `angular` | `./front` | `/var/www/front` | SPA source + live reload |
-| `nginx` | `./app/public` | `/var/www/app/public:ro` | Production static files |
+| `nginx` | `./app` | `/var/www/app` | Symfony app (for internal backend) |
 | `nginx` | `./front/dist` | `/var/www/front/dist:ro` | Angular build output |
 | `postgres` | `postgres_data` | `/var/lib/postgresql/data` | Persistent DB volume |
 
-## SSL certificate generation (entrypoint)
+## SSL certificate generation
+
+Generated manually via `ssl.sh` before starting the stack:
 
 ```bash
-#!/bin/sh
-# docker/nginx/entrypoint.sh
+#!/bin/bash
+# docker/nginx/ssl.sh
 
-mkdir -p /etc/nginx/ssl
-if [ ! -f /etc/nginx/ssl/cert.pem ]; then
+mkdir -p ./docker/nginx/ssl
+if [ ! -f ./docker/nginx/ssl/cert.pem ]; then
   openssl req -x509 -nodes -days 365 \
     -subj "/CN=agentmetrics.loc/O=agentmetrics/C=US" \
     -newkey rsa:2048 \
-    -keyout /etc/nginx/ssl/key.pem \
-    -out /etc/nginx/ssl/cert.pem
+    -keyout ./docker/nginx/ssl/key.pem \
+    -out ./docker/nginx/ssl/cert.pem
 fi
-nginx -g 'daemon off;'
 ```
 
 ## Environment variables
@@ -106,7 +112,7 @@ docker compose exec php bin/console messenger:setup-transports
 ## Health check
 
 ```
-GET /api/health → { status: "ok", services: { db: "connected", rmq: "connected" } }
+GET /backend/health → { status: "ok", services: { db: "connected", rmq: "connected" } }
 ```
 
 ## API Platform package config
