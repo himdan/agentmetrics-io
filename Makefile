@@ -71,3 +71,12 @@ logs: ## Tail logs from all services
 
 ps: ## show all containers
 	docker ps --format 'table {{.Names}}\t\t{{.Status}}'
+
+logs-nginx: ## Tail logs from all services
+	$(DOCKER_COMPOSE) logs -f nginx
+
+refresh:
+	$(DOCKER_COMPOSE) restart nginx
+
+logs-auth:
+	$(DOCKER_COMPOSE) logs -f keycloak

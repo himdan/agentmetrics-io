@@ -12,13 +12,16 @@ RUN apk add --no-cache \
         make \
         autoconf \
         linux-headers \
-    && pecl install apcu \
+        rabbitmq-c-dev \
+        build-base \
+    && pecl install apcu amqp \
     && docker-php-ext-install -j$(nproc) \
         pdo_pgsql \
         intl \
         zip \
         opcache \
     && docker-php-ext-enable apcu \
+    && docker-php-ext-enable amqp \
     && apk del --purge gcc g++ make autoconf linux-headers
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
