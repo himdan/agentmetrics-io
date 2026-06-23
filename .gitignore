@@ -18,6 +18,7 @@
 
 ###> docker ###
 /docker-data/
+/docker/nginx/ssl
 ###< docker ###
 
 ###> node ###

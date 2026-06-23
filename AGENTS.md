@@ -56,17 +56,18 @@ src/Context/{Name}/
 | Path | Upstream |
 |---|---|
 | `/` | Angular SPA |
-| `/api/` | PHP-FPM (Symfony) |
+| `/backend/` | Internal Nginx backend → PHP-FPM (Symfony) |
+| `/bundles/` | Internal Nginx backend → Symfony assets |
 | `/broker/` | RabbitMQ management (15672) |
 | `/auth/` | Keycloak HTTP (8080) |
 
-Self-signed SSL cert generated on container start via `openssl req -x509 ...`. HTTP 80 redirects to 443.
+Self-signed SSL cert generated via `ssl.sh` (run manually before `docker compose up`). HTTP 80 redirects to 443.
 
 ## Docker Compose services
 
 | Service | Command | Notes |
 |---|---|---|
-| `nginx` | `docker/nginx/entrypoint.sh` | Single entrypoint, cert generation entrypoint |
+| `nginx` | nginx:alpine default entrypoint | Pure nginx (SSL generated externally via `ssl.sh`) |
 | `php` | `docker/phpDockerfile` | Symfony PHP-FPM (app/) |
 | `worker` | `docker/phpDockerfile` | `messenger:consume async -vv` |
 | `scheduler` | `docker/phpDockerfile` | Cron daemon (`crond -f`) |
