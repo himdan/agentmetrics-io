@@ -80,3 +80,12 @@ refresh:
 
 logs-auth:
 	$(DOCKER_COMPOSE) logs -f keycloak
+
+logs-front:
+	$(DOCKER_COMPOSE) logs -f angular
+
+shell-front:
+	$(DOCKER_COMPOSE) exec -u root angular sh -l
+
+refresh-front:
+	$(DOCKER_COMPOSE) restart angular
