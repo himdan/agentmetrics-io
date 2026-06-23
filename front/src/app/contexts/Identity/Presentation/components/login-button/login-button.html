@@ -1,0 +1,8 @@
+<ng-container *ngIf="isLoggedIn; else loggedOut">
+  <span class="username">{{ username }}</span>
+  <button type="button" class="btn-logout" (click)="logout()">Logout</button>
+</ng-container>
+
+<ng-template #loggedOut>
+  <button type="button" class="btn-login" (click)="login()">Login</button>
+</ng-template>
