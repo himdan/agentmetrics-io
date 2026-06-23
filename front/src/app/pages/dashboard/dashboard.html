@@ -1,0 +1,16 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  <p>Welcome, {{ username }}!</p>
+
+  <section class="user-info" *ngIf="isLoggedIn">
+    <h2>User Info</h2>
+    <dl>
+      <dt>Username</dt>
+      <dd>{{ username }}</dd>
+      <dt>Roles</dt>
+      <dd>
+        <span *ngFor="let role of roles" class="badge">{{ role }}</span>
+      </dd>
+    </dl>
+  </section>
+</div>
