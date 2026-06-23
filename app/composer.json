@@ -5,7 +5,7 @@
     "require": {
         "php": ">=8.2",
         "ext-apcu": "*",
-        "ext-intl": "*",
+      "ext-intl": "*",
         "ext-pdo_pgsql": "*",
         "ext-zip": "*",
         "api-platform/core": "^3.4",
