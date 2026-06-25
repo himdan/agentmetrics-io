@@ -16,6 +16,7 @@ use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
+use Psr\Log\LoggerInterface;
 
 class KeycloakAuthenticator extends AbstractAuthenticator
 {
@@ -26,6 +27,7 @@ class KeycloakAuthenticator extends AbstractAuthenticator
         private readonly UserRepositoryInterface $userRepository,
         private readonly string $keycloakUrl,
         private readonly string $realm,
+        private readonly LoggerInterface $logger
     ) {
     }
 
@@ -56,11 +58,14 @@ class KeycloakAuthenticator extends AbstractAuthenticator
             $this->userRepository->save($user);
         }
 
+        $roles = $payload->realm_access->roles ?? [];
+        $roles[] = 'ROLE_USER';
+
         return new SelfValidatingPassport(
             new UserBadge($keycloakId, fn () => new KeycloakUser(
                 $keycloakId,
                 $email,
-                $payload->realm_access->roles ?? [],
+                $roles,
             )),
         );
     }
@@ -84,9 +89,16 @@ class KeycloakAuthenticator extends AbstractAuthenticator
         if (null !== $this->jwksKeys && null !== $this->jwksFetchedAt && ($now - $this->jwksFetchedAt) < 3600) {
             return $this->jwksKeys;
         }
-
+    
         $url = rtrim($this->keycloakUrl, '/').'/realms/'.rawurlencode($this->realm).'/protocol/openid-connect/certs';
-        $response = @file_get_contents($url);
+        $this->logger->info(sprintf('CURRENT auth url %s', $url));
+        $context = stream_context_create([
+            'ssl' => [
+                'verify_peer'      => false,
+                'verify_peer_name' => false,
+            ],
+        ]);
+        $response = @file_get_contents($url, false, $context);
 
         if (false === $response) {
             throw new AuthenticationException('Failed to fetch JWKS from Keycloak');

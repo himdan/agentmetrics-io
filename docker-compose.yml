@@ -1,6 +1,7 @@
 services:
   nginx:
     image: nginx:alpine
+    hostname: agentmetrics.loc
     ports:
       - "443:443"
       - "80:80"
@@ -30,7 +31,7 @@ services:
       APP_ENV: dev
       DATABASE_URL: postgresql://app:password@postgres:5432/agentmetrics?charset=utf8
       MESSENGER_TRANSPORT_DSN: amqp://app:password@rabbitmq:5672/%2f/messages
-      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_URL: https://agentmetrics.loc/auth
       KEYCLOAK_REALM: agentmetrics
     ports:
       - 9000:9000

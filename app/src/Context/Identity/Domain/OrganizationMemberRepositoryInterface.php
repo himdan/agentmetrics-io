@@ -12,6 +12,8 @@ interface OrganizationMemberRepositoryInterface
 
     public function findByOrganization(Organization $organization): array;
 
+    public function findByUser(User $user): array;
+
     public function findByOrganizationAndUser(Organization $organization, User $user): ?OrganizationMember;
 
     public function remove(OrganizationMember $member): void;

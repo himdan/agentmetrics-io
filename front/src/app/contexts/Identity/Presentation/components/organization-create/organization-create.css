@@ -1,0 +1,113 @@
+.org-create {
+  max-width: 480px;
+  margin: 3rem auto;
+}
+
+.org-create h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: oklch(19.37% 0.006 300.98);
+  margin: 0 0 1.5rem;
+}
+
+.org-create__card {
+  background: color-mix(in srgb, oklch(51.01% 0.274 263.83) 5%, transparent);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.org-create__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.org-create__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.org-create__field label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: oklch(19.37% 0.006 300.98);
+}
+
+.org-create__input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid oklch(70% 0 0);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: oklch(19.37% 0.006 300.98);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.org-create__input::placeholder {
+  color: oklch(60% 0 0);
+}
+
+.org-create__input:focus {
+  outline: none;
+  border-color: oklch(51.01% 0.274 263.83);
+  box-shadow: 0 0 0 2px color-mix(in srgb, oklch(51.01% 0.274 263.83) 20%, transparent);
+}
+
+.org-create__errors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  font-size: 0.8rem;
+  color: oklch(50% 0.2 30);
+}
+
+.org-create__error {
+  padding: 0.5rem 0.75rem;
+  background: oklch(95% 0.05 30);
+  border: 1px solid oklch(80% 0.15 30);
+  border-radius: 0.375rem;
+  color: oklch(40% 0.2 30);
+  font-size: 0.8125rem;
+}
+
+.org-create__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.org-create__submit {
+  padding: 0.5rem 1rem;
+  background: oklch(51.01% 0.274 263.83);
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.org-create__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.org-create__submit:not(:disabled):hover {
+  background: oklch(45% 0.274 263.83);
+}
+
+.org-create__cancel {
+  color: oklch(36.98% 0.014 302.71);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.org-create__cancel:hover {
+  text-decoration: underline;
+}

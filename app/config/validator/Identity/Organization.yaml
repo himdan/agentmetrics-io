@@ -1,0 +1,7 @@
+App\Context\Identity\Domain\Organization:
+    properties:
+        name:
+            - NotBlank: ~
+            - Length:
+                max: 255
+                maxMessage: 'Organization name cannot exceed 255 characters.'

@@ -39,6 +39,10 @@ resources:
           userId:
             fromClass: App\Context\Identity\Domain\User
             fromProperty: id
+      current_user_memberships:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/memberships'
+        provider: App\Context\Identity\Infrastructure\ApiPlatform\State\Provider\CurrentUserMembershipsProvider
     properties:
       id:
         identifier: true

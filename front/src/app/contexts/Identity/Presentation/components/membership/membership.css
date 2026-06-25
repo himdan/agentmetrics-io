@@ -1,0 +1,67 @@
+.membership {
+  background: color-mix(in srgb, oklch(51.01% 0.274 263.83) 5%, transparent);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.membership h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: oklch(19.37% 0.006 300.98);
+}
+
+.membership__empty {
+  margin: 0;
+  font-size: 0.875rem;
+  color: oklch(36.98% 0.014 302.71);
+}
+
+.membership__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.membership__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: color-mix(in srgb, oklch(51.01% 0.274 263.83) 8%, transparent);
+  border-radius: 0.5rem;
+}
+
+.membership__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: oklch(19.37% 0.006 300.98);
+}
+
+.membership__role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.membership__role--owner {
+  background: oklch(51.01% 0.274 263.83 / 0.15);
+  color: oklch(51.01% 0.274 263.83);
+}
+
+.membership__role--admin {
+  background: oklch(54.02% 0.169 164.33 / 0.15);
+  color: oklch(54.02% 0.169 164.33);
+}
+
+.membership__role--viewer {
+  background: oklch(36.98% 0.014 302.71 / 0.1);
+  color: oklch(36.98% 0.014 302.71);
+}
