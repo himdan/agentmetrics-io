@@ -34,6 +34,13 @@ class DoctrineOrganizationMemberRepository implements OrganizationMemberReposito
             ->findBy(['organization' => $organization]);
     }
 
+    public function findByUser(User $user): array
+    {
+        return $this->entityManager
+            ->getRepository(OrganizationMember::class)
+            ->findBy(['user' => $user]);
+    }
+
     public function findByOrganizationAndUser(Organization $organization, User $user): ?OrganizationMember
     {
         return $this->entityManager

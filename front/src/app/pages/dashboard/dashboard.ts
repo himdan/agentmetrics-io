@@ -1,10 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { NgIf, NgFor } from '@angular/common';
+import { NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import Keycloak from 'keycloak-js';
+import { UserInfo } from '../../contexts/Identity/Presentation/components/user-info/user-info';
+import { Membership } from '../../contexts/Identity/Presentation/components/membership/membership';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [NgIf, NgFor],
+  imports: [NgIf, RouterLink, UserInfo, Membership],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

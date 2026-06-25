@@ -15,45 +15,22 @@ p {
   color: oklch(36.98% 0.014 302.71);
 }
 
-.user-info {
-  background: color-mix(in srgb, oklch(51.01% 0.274 263.83) 5%, transparent);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-}
-
-.user-info h2 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 1rem;
-  color: oklch(19.37% 0.006 300.98);
-}
-
-dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem 1rem;
-  margin: 0;
-}
-
-dt {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: oklch(36.98% 0.014 302.71);
-}
-
-dd {
-  margin: 0;
+.btn-create-org {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0.625rem 1.25rem;
+  background: oklch(51.01% 0.274 263.83);
+  color: #fff;
   font-size: 0.875rem;
-  color: oklch(19.37% 0.006 300.98);
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: background 0.15s;
 }
 
-.badge {
-  display: inline-block;
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: oklch(51.01% 0.274 263.83);
-  background: color-mix(in srgb, oklch(51.01% 0.274 263.83) 10%, transparent);
-  border-radius: 2.75rem;
-  margin: 0 0.25rem 0.25rem 0;
+.btn-create-org:hover {
+  background: oklch(45% 0.274 263.83);
 }

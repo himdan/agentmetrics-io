@@ -51,4 +51,20 @@ class OrganizationApiTest extends FunctionalTestCase
 
         $this->assertSame(204, $result['status']);
     }
+
+    public function testCreateOrganizationWithEmptyNameReturns422(): void
+    {
+        $result = $this->jsonRequest('POST', '/organizations', ['name' => '']);
+
+        $this->assertSame(422, $result['status']);
+        $this->assertArrayHasKey('violations', $result['content']);
+    }
+
+    public function testCreateOrganizationWithLongNameReturns422(): void
+    {
+        $result = $this->jsonRequest('POST', '/organizations', ['name' => str_repeat('a', 256)]);
+
+        $this->assertSame(422, $result['status']);
+        $this->assertArrayHasKey('violations', $result['content']);
+    }
 }

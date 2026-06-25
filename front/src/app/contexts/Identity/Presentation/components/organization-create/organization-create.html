@@ -1,0 +1,33 @@
+<div class="org-create">
+  <h1>Create Organization</h1>
+
+  <div class="org-create__card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="org-create__form">
+    <div class="org-create__field">
+      <label for="name">Organization Name</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        class="org-create__input"
+        placeholder="Enter organization name"
+      />
+      <div class="org-create__errors" *ngIf="form.controls.name.touched && form.controls.name.invalid">
+        <span *ngIf="form.controls.name.errors?.['required']">Organization name is required.</span>
+        <span *ngIf="form.controls.name.errors?.['maxlength']">Organization name cannot exceed 255 characters.</span>
+      </div>
+    </div>
+
+    <div class="org-create__error" *ngIf="error()">
+      {{ error() }}
+    </div>
+
+    <div class="org-create__actions">
+      <button type="submit" class="org-create__submit" [disabled]="form.invalid || loading()">
+        {{ loading() ? 'Creating...' : 'Create Organization' }}
+      </button>
+      <a routerLink="/dashboard" class="org-create__cancel">Cancel</a>
+    </div>
+  </form>
+  </div>
+</div>

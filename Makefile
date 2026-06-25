@@ -84,6 +84,9 @@ logs-auth:
 logs-front:
 	$(DOCKER_COMPOSE) logs -f angular
 
+logs-php:
+	$(DOCKER_COMPOSE) exec php sh -c "tail -f /var/www/app/var/log/dev.log"
+
 shell-front:
 	$(DOCKER_COMPOSE) exec -u root angular sh -l
 

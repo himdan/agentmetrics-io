@@ -1,0 +1,21 @@
+<section class="membership">
+  <h2>Memberships</h2>
+  @if(members().length === 0){
+  <p class="membership__empty">No memberships yet.</p>
+  }
+  @else {
+  <ul class="membership__list">
+    @for (m of members(); track $index) {
+    <li class="membership__item">
+      @if(m.organization|irisResolve|async; as organization){
+      <span class="membership__name">{{ organization.name }}</span>
+      }
+      <span class="membership__role membership__role--{{ m.role }}">{{ m.role }}</span>
+    </li>
+    }
+
+  </ul>
+  }
+
+
+</section>
