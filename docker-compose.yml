@@ -24,6 +24,7 @@ services:
     build:
       context: .
       dockerfile: docker/phpDockerfile
+    image: agentmetrics-io_php:latest 
     volumes:
       - ./app:/var/www/app
       - ./docker/fpm/fpm.conf:/usr/local/etc/php-fpm.d/zz-docker.conf 
@@ -47,6 +48,7 @@ services:
     build:
       context: .
       dockerfile: docker/phpDockerfile
+    image: agentmetrics-io_php:latest 
     command: ["php", "bin/console", "messenger:consume", "async", "-vv"]
     volumes:
       - ./app:/var/www/app
@@ -68,6 +70,7 @@ services:
     build:
       context: .
       dockerfile: docker/phpDockerfile
+    image: agentmetrics-io_php:latest 
     command: ["crond", "-f", "-l", "2"]
     volumes:
       - ./app:/var/www/app
@@ -89,6 +92,7 @@ services:
     build:
       context: .
       dockerfile: docker/angularDockerfile
+    image: agentmetrics-io_angular:latest
     tty: true
     command: sh -c "npm install && npm run start"
     user: root

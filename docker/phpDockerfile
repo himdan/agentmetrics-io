@@ -30,6 +30,10 @@ RUN chmod +x /usr/bin/composer
 FROM php:8.2-fpm-alpine AS runtime
 
 RUN apk add --no-cache \
+        rabbitmq-c-dev \
+        unzip \
+        libzip-dev \
+        postgresql-dev \
         postgresql-libs \
         libzip \
         icu-libs
