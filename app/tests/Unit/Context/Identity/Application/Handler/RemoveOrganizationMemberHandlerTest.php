@@ -12,7 +12,6 @@ use App\Context\Identity\Domain\OrganizationRepositoryInterface;
 use App\Context\Identity\Domain\User;
 use App\Context\Identity\Domain\UserRepositoryInterface;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Uid\UuidV7;
 
 class RemoveOrganizationMemberHandlerTest extends TestCase
 {

@@ -39,14 +39,14 @@ class OrganizationApiTest extends FunctionalTestCase
     {
         $createResult = $this->jsonRequest('POST', '/organizations', ['name' => 'To Delete']);
         if (201 !== $createResult['status']) {
-            fwrite(STDERR, PHP_EOL . 'CREATE FAILED: ' . ($createResult['content']['hydra:description'] ?? json_encode($createResult['content'])) . PHP_EOL);
+            fwrite(STDERR, PHP_EOL.'CREATE FAILED: '.($createResult['content']['hydra:description'] ?? json_encode($createResult['content'])).PHP_EOL);
         }
         $id = $createResult['content']['id'] ?? null;
         $this->assertNotNull($id);
 
         $result = $this->jsonRequest('DELETE', '/organizations/'.$id);
         if (204 !== $result['status']) {
-            fwrite(STDERR, PHP_EOL . 'DELETE FAILED: ' . ($result['content']['hydra:description'] ?? json_encode($result['content'])) . PHP_EOL);
+            fwrite(STDERR, PHP_EOL.'DELETE FAILED: '.($result['content']['hydra:description'] ?? json_encode($result['content'])).PHP_EOL);
         }
 
         $this->assertSame(204, $result['status']);
