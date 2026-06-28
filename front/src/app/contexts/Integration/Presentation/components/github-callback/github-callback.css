@@ -1,0 +1,40 @@
+.callback {
+  max-width: 480px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  margin: 1rem auto;
+  border: 3px solid oklch(70% 0 0);
+  border-top-color: oklch(51.01% 0.274 263.83);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.success {
+  color: oklch(54.02% 0.169 164.33);
+  font-weight: 600;
+}
+
+.error {
+  color: oklch(50% 0.2 30);
+  font-weight: 600;
+}
+
+.btn-back {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: oklch(51.01% 0.274 263.83);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}

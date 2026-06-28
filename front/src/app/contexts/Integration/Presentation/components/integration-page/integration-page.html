@@ -1,0 +1,8 @@
+<div class="integration-page">
+  <a routerLink="/dashboard" class="back-link">&larr; Back to Dashboard</a>
+  <h1>GitHub Integration</h1>
+  <p>Connect a GitHub organization to track commits, pull requests, and issues.</p>
+  @if (organizationId) {
+    <app-integrations-list [organizationId]="organizationId" />
+  }
+</div>

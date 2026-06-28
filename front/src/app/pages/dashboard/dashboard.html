@@ -1,10 +1,15 @@
 <div class="dashboard">
   <h1>Dashboard</h1>
   <p>Welcome, {{ username }}!</p>
+  @if (isLoggedIn) {
+    <app-user-info [username]="username" [email]="email" [roles]="roles" />
+  <app-membership>
+      <ng-template let-org>
+        <a [routerLink]="['/integrations/github', org.id]" class="membership__integration-link">Integrations</a>
+      </ng-template>
+    </app-membership>
 
-  <app-user-info *ngIf="isLoggedIn" [username]="username" [email]="email" [roles]="roles" />
-
-  <app-membership *ngIf="isLoggedIn" />
-
+  }
+  
   <a routerLink="/organizations/create" class="btn-create-org">Create Organization</a>
 </div>

@@ -1,0 +1,29 @@
+.integration-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: oklch(36.98% 0.014 302.71);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.integration-page h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: oklch(19.37% 0.006 300.98);
+  margin: 0 0 0.5rem;
+}
+
+.integration-page p {
+  margin: 0 0 2rem;
+  color: oklch(36.98% 0.014 302.71);
+  font-size: 0.875rem;
+}
