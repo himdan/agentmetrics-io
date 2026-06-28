@@ -1,1 +1,48 @@
-resources: {}
+resources:
+  App\Context\Integration\Domain\Integration:
+    operations:
+      ApiPlatform\Metadata\GetCollection:
+        uriTemplate: '/integrations'
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\ListIntegrationsProvider
+      ApiPlatform\Metadata\Get:
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetIntegrationProvider
+      ApiPlatform\Metadata\Delete:
+        uriTemplate: '/integrations/{id}'
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\DisconnectIntegrationProcessor
+      complete_github_callback:
+        class: ApiPlatform\Metadata\Post
+        uriTemplate: '/integrations/github/callback'
+        input: App\Context\Integration\Infrastructure\ApiPlatform\Dto\AuthorizedCompleteRequest
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\CompleteGitHubOAuthProcessor
+        read: false
+    properties:
+      id:
+        identifier: true
+        readable: true
+      providerType:
+        readable: true
+      scopes:
+        readable: true
+      connectedAt:
+        readable: true
+
+  App\Context\Integration\Domain\OAuthState:
+    operations:
+      github_authorize:
+        class: ApiPlatform\Metadata\Post
+        uriTemplate: '/oauth_states/github/authorize'
+        input: App\Context\Integration\Infrastructure\ApiPlatform\Dto\AuthorizeRequest
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\AuthorizeGitHubProcessor
+        read: false
+      ApiPlatform\Metadata\Get:
+        uriVariables:
+          id:
+            fromClass: App\Context\Integration\Domain\OAuthState
+            fromProperty: id
+        read: false
+    properties:
+      id:
+        identifier: true
+        readable: true
+      expiresAt:
+        readable: true

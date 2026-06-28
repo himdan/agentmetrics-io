@@ -1,6 +1,7 @@
 framework:
     messenger:
         transports:
+            sync: 'sync://'
             async:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
                 options:
@@ -17,9 +18,9 @@ framework:
                     max_delay: 60000
 
         routing:
-            'App\Context\Integration\Application\Command\*': async
-            'App\Context\Ingestion\Application\Command\*': async
-            'App\Context\Analytics\Application\Command\*': async
+            'App\Context\Integration\Application\Command\AuthorizeGitHubCommand': sync
+            'App\Context\Integration\Application\Command\CompleteGitHubOAuthCommand': sync
+            'App\Context\Integration\Application\Command\DisconnectIntegrationCommand': sync
 
         default_bus: messenger.bus.command
 

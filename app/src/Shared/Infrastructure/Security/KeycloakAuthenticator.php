@@ -6,6 +6,7 @@ use App\Context\Identity\Domain\User;
 use App\Context\Identity\Domain\UserRepositoryInterface;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,6 @@ use Symfony\Component\Security\Http\Authenticator\AbstractAuthenticator;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
-use Psr\Log\LoggerInterface;
 
 class KeycloakAuthenticator extends AbstractAuthenticator
 {
@@ -27,7 +27,7 @@ class KeycloakAuthenticator extends AbstractAuthenticator
         private readonly UserRepositoryInterface $userRepository,
         private readonly string $keycloakUrl,
         private readonly string $realm,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -89,12 +89,12 @@ class KeycloakAuthenticator extends AbstractAuthenticator
         if (null !== $this->jwksKeys && null !== $this->jwksFetchedAt && ($now - $this->jwksFetchedAt) < 3600) {
             return $this->jwksKeys;
         }
-    
+
         $url = rtrim($this->keycloakUrl, '/').'/realms/'.rawurlencode($this->realm).'/protocol/openid-connect/certs';
         $this->logger->info(sprintf('CURRENT auth url %s', $url));
         $context = stream_context_create([
             'ssl' => [
-                'verify_peer'      => false,
+                'verify_peer' => false,
                 'verify_peer_name' => false,
             ],
         ]);
