@@ -1,8 +1,7 @@
-<header class="app-header">
-  <a routerLink="/" class="logo">AgentMetrics</a>
-  <app-login-button />
-</header>
-
-<main class="app-main">
-  <router-outlet />
-</main>
+<app-layout>
+  <a slot="header" routerLink="/" class="logo">AgentMetrics</a>
+  <app-login-button slot="header-end" />
+  <div slot="sidebar">
+    <app-side-menu />
+  </div>
+</app-layout>
