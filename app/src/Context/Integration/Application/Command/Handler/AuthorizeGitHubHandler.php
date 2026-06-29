@@ -36,7 +36,7 @@ class AuthorizeGitHubHandler
             $this->githubClientId,
             urlencode($this->githubRedirectUri.sprintf('?osid=%s', $oauthState->getId())),
             $stateRaw,
-            urlencode('repo read:org admin:repo_hooks'),
+            urlencode('repo,read:org'),
         );
 
         return [
