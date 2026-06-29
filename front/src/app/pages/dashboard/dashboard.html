@@ -1,15 +1,19 @@
-<div class="dashboard">
-  <h1>Dashboard</h1>
-  <p>Welcome, {{ username }}!</p>
-  @if (isLoggedIn) {
-    <app-user-info [username]="username" [email]="email" [roles]="roles" />
-  <app-membership>
-      <ng-template let-org>
-        <a [routerLink]="['/integrations/github', org.id]" class="membership__integration-link">Integrations</a>
-      </ng-template>
-    </app-membership>
-
-  }
-  
-  <a routerLink="/organizations/create" class="btn-create-org">Create Organization</a>
-</div>
+<app-page-layout>
+  <div slot="top">
+    <h1>Dashboard</h1>
+    <p>Welcome, {{ username }}!</p>
+    @if (isLoggedIn) {
+      <app-user-info [username]="username" [email]="email" [roles]="roles" />
+    }
+  </div>
+  <div slot="main">
+    @if (isLoggedIn) {
+      <app-membership>
+        <ng-template let-org>
+          <a [routerLink]="['/integrations/github', org.id]" class="membership__integration-link">Integrations</a>
+        </ng-template>
+      </app-membership>
+    }
+    <a routerLink="/organizations/create" class="btn-create-org">Create Organization</a>
+  </div>
+</app-page-layout>
