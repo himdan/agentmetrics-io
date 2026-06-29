@@ -14,6 +14,9 @@ services:
     App\Context\Integration\Domain\OAuthStateRepositoryInterface:
         alias: App\Context\Integration\Infrastructure\Repository\DoctrineOAuthStateRepository
 
+    App\Context\Integration\Domain\GithubClientInterface:
+        alias: App\Context\Integration\Infrastructure\Github\GithubApiClient
+
     _defaults:
         autowire: true
         autoconfigure: true

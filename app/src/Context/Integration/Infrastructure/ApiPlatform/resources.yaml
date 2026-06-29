@@ -14,7 +14,29 @@ resources:
         uriTemplate: '/integrations/github/callback'
         input: App\Context\Integration\Infrastructure\ApiPlatform\Dto\AuthorizedCompleteRequest
         processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\CompleteGitHubOAuthProcessor
-        read: false
+      github_profile:
+        class: ApiPlatform\Metadata\Get
+        uriTemplate: '/integrations/{id}/github/profile'
+        output: App\Context\Integration\Domain\GithubUserProfile
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubProfileProvider
+      github_organizations:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/integrations/{id}/github/organizations'
+        output: App\Context\Integration\Domain\GithubOrganization
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubOrganizationsProvider
+        pagination_enabled: false
+      github_organization_repos:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/integrations/{id}/github/org-repos'
+        output: App\Context\Integration\Domain\GithubRepository
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubOrganizationReposProvider
+        pagination_enabled: false
+      github_personal_repos:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/integrations/{id}/github/repos'
+        output: App\Context\Integration\Domain\GithubRepository
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubPersonalReposProvider
+        pagination_enabled: false
     properties:
       id:
         identifier: true
