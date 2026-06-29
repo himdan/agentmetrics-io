@@ -19,9 +19,13 @@
           <span class="integrations__provider">GitHub</span>
           <span class="integrations__scopes">{{ integration.scopes }}</span>
           <span class="integrations__date">Connected {{ integration.connectedAt | date }}</span>
-          <button type="button" class="integrations__disconnect" (click)="disconnect(integration.id)">
-            Disconnect
-          </button>
+          
+          <div class="integrations__actions">
+            <a [routerLink]="['/integrations/github', integration.id ,'detail']" class="integrations__view">View Data</a>
+            <button type="button" class="integrations__disconnect" (click)="disconnect(integration.id)">
+              Disconnect
+            </button>
+          </div>
         </li>
       }
     </ul>

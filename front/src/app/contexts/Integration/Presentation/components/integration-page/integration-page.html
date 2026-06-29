@@ -1,8 +1,13 @@
-<div class="integration-page">
-  <a routerLink="/dashboard" class="back-link">&larr; Back to Dashboard</a>
-  <h1>GitHub Integration</h1>
-  <p>Connect a GitHub organization to track commits, pull requests, and issues.</p>
-  @if (organizationId) {
-    <app-integrations-list [organizationId]="organizationId" />
-  }
-</div>
+<app-page-layout>
+  <div slot="top">
+    <a routerLink="/dashboard" class="back-link">&larr; Back to Dashboard</a>
+    <h1>GitHub Integration</h1>
+    <p>Connect a GitHub organization to track commits, pull requests, and issues.</p>
+  </div>
+  <div slot="main">
+    @if (organizationId) {
+      <app-integrations-list [organizationId]="organizationId" />
+    }
+    <router-outlet />
+  </div>
+</app-page-layout>

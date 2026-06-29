@@ -1,11 +1,12 @@
 import { Component, inject, Input, OnInit, signal } from '@angular/core';
-import {CommonModule, DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { HttpIntegrationService } from '../../../Infrastructure/services/http-integration.service';
 import type { Integration } from '../../../Domain/models/integration';
 
 @Component({
   selector: 'app-integrations-list',
-  imports: [CommonModule,DatePipe],
+  imports: [CommonModule, DatePipe, RouterLink],
   templateUrl: './integrations-list.html',
   styleUrl: './integrations-list.css',
 })
@@ -29,12 +30,10 @@ export class IntegrationsList implements OnInit {
       next: (integrations) => {
         this.integrations = integrations;
         this.loading.set(false);
-        console.log('loading %o', this.loading)
       },
       error: () => {
         this.error = 'Failed to load integrations.';
         this.loading.set(false);
-        console.log('loading %o', this.loading)
       },
     });
   }
