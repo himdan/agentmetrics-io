@@ -2,6 +2,9 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import type { Observable } from 'rxjs';
 import type { Integration } from '../../Domain/models/integration';
+import type { GithubUserProfile } from '../../Domain/models/github-user-profile';
+import type { GithubOrganization } from '../../Domain/models/github-organization';
+import type { GithubRepository } from '../../Domain/models/github-repository';
 import type { IntegrationRepository } from '../../Domain/services/integration-repository';
 
 @Injectable({ providedIn: 'root' })
@@ -42,5 +45,28 @@ export class HttpIntegrationService implements IntegrationRepository {
       'Accept': 'application/json'
     });
     return this.http.delete<void>(`${this.baseUrl}/integrations/${id}`, { headers });
+  }
+
+  getGithubProfile(integrationId: string): Observable<GithubUserProfile> {
+    const headers = new HttpHeaders({ 'Accept': 'application/json' });
+    return this.http.get<GithubUserProfile>(`${this.baseUrl}/integrations/${integrationId}/github/profile`, { headers });
+  }
+
+  getGithubOrganizations(integrationId: string): Observable<GithubOrganization[]> {
+    const headers = new HttpHeaders({ 'Accept': 'application/json' });
+    return this.http.get<GithubOrganization[]>(`${this.baseUrl}/integrations/${integrationId}/github/organizations`, { headers });
+  }
+
+  getGithubPersonalRepos(integrationId: string): Observable<GithubRepository[]> {
+    const headers = new HttpHeaders({ 'Accept': 'application/json' });
+    return this.http.get<GithubRepository[]>(`${this.baseUrl}/integrations/${integrationId}/github/repos`, { headers });
+  }
+
+  getGithubOrganizationRepos(integrationId: string, organizationName: string): Observable<GithubRepository[]> {
+    const headers = new HttpHeaders({ 'Accept': 'application/json' });
+    return this.http.get<GithubRepository[]>(`${this.baseUrl}/integrations/${integrationId}/github/org-repos`, {
+      params: { organizationName },
+      headers,
+    });
   }
 }
