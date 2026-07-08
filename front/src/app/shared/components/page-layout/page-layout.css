@@ -1,0 +1,26 @@
+.page-layout {
+  /*max-width: 640px;*/
+  margin: 0 auto;
+}
+
+.page-layout__top {
+  margin-bottom: 2rem;
+}
+
+.page-layout__main {
+  /* main content area */
+}
+
+.page-layout__bottom {
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .page-layout__top {
+    margin-bottom: 1rem;
+  }
+
+  .page-layout__bottom {
+    margin-top: 1rem;
+  }
+}

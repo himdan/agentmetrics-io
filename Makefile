@@ -87,8 +87,14 @@ logs-front:
 logs-php:
 	$(DOCKER_COMPOSE) exec php sh -c "tail -f /var/www/app/var/log/dev.log"
 
+logs-worker:
+	$(DOCKER_COMPOSE) logs -f worker
+
 shell-front:
 	$(DOCKER_COMPOSE) exec -u root angular sh -l
 
 refresh-front:
 	$(DOCKER_COMPOSE) restart angular
+
+php-cc:
+	$(DOCKER_COMPOSE) exec -u 1000 php php bin/console c:c 

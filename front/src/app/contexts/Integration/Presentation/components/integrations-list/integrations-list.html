@@ -1,0 +1,37 @@
+<section class="integrations">
+  <h2>Integrations</h2>
+
+  @if (error) {
+    <p class="integrations__error">{{ error }}</p>
+  }
+
+  @if (integrations.length === 0 && !loading()) {
+    <p class="integrations__empty">No integrations connected.</p>
+    <button type="button" class="integrations__connect" (click)="authorize()">
+      Connect GitHub
+    </button>
+  }
+
+  @if (integrations.length > 0) {
+    <ul class="integrations__list">
+      @for (integration of integrations; track integration.id) {
+        <li class="integrations__item">
+          <span class="integrations__provider">GitHub</span>
+          <span class="integrations__scopes">{{ integration.scopes }}</span>
+          <span class="integrations__date">Connected {{ integration.connectedAt | date }}</span>
+          
+          <div class="integrations__actions">
+            <a [routerLink]="['/integrations/github', integration.id ,'detail']" class="integrations__view">View Data</a>
+            <button type="button" class="integrations__disconnect" (click)="disconnect(integration.id)">
+              Disconnect
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (loading()) {
+    <p>Loading...</p>
+  }
+</section>

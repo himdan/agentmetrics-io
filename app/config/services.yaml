@@ -8,12 +8,27 @@ services:
         alias: App\Context\Identity\Infrastructure\Repository\DoctrineUserRepository
     App\Context\Identity\Domain\OrganizationMemberRepositoryInterface:
         alias: App\Context\Identity\Infrastructure\Repository\DoctrineOrganizationMemberRepository
+
+    App\Context\Integration\Domain\IntegrationRepositoryInterface:
+        alias: App\Context\Integration\Infrastructure\Repository\DoctrineIntegrationRepository
+    App\Context\Integration\Domain\OAuthStateRepositoryInterface:
+        alias: App\Context\Integration\Infrastructure\Repository\DoctrineOAuthStateRepository
+
+    App\Context\Integration\Domain\GithubClientInterface:
+        alias: App\Context\Integration\Infrastructure\Github\GithubApiClient
+
+    App\Context\Integration\Domain\TrackedRepositoryRepositoryInterface:
+        alias: App\Context\Integration\Infrastructure\Repository\DoctrineTrackedRepositoryRepository
+
     _defaults:
         autowire: true
         autoconfigure: true
         bind:
             $queryBus: '@messenger.bus.query'
             $commandBus: '@messenger.bus.command'
+            $githubClientId: '%env(GITHUB_CLIENT_ID)%'
+            $githubClientSecret: '%env(GITHUB_CLIENT_SECRET)%'
+            $githubRedirectUri: '%env(GITHUB_REDIRECT_URI)%'
 
     App\:
         resource: '../src/'

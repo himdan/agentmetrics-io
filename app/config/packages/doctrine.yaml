@@ -6,6 +6,7 @@ doctrine:
         server_version: '16'
         types:
             uuid_v7: Symfony\Bridge\Doctrine\Types\UuidType
+            oauth_token: App\Shared\Infrastructure\Doctrine\Type\OAuthTokenType
     orm:
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true
@@ -34,6 +35,10 @@ doctrine:
                 type: xml
                 dir: '%kernel.project_dir%/src/Context/ProjectManagement/Infrastructure/Doctrine'
                 prefix: 'App\Context\ProjectManagement\Domain'
+            Shared:
+                type: xml
+                dir: '%kernel.project_dir%/src/Shared/Infrastructure/Doctrine'
+                prefix: 'App\Shared\Domain'
 
 when@test:
     doctrine:
