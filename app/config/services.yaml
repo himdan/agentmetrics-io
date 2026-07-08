@@ -17,6 +17,9 @@ services:
     App\Context\Integration\Domain\GithubClientInterface:
         alias: App\Context\Integration\Infrastructure\Github\GithubApiClient
 
+    App\Context\Integration\Domain\TrackedRepositoryRepositoryInterface:
+        alias: App\Context\Integration\Infrastructure\Repository\DoctrineTrackedRepositoryRepository
+
     _defaults:
         autowire: true
         autoconfigure: true

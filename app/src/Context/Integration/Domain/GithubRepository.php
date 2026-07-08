@@ -12,6 +12,7 @@ class GithubRepository
         public readonly string $htmlUrl,
         public readonly ?string $description,
         public readonly string $defaultBranch,
+        public bool $isTracked = false,
     ) {
     }
 }

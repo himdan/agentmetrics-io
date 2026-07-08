@@ -13,4 +13,14 @@ export interface IntegrationRepository {
   getGithubOrganizations(integrationId: string): Observable<GithubOrganization[]>;
   getGithubPersonalRepos(integrationId: string): Observable<GithubRepository[]>;
   getGithubOrganizationRepos(integrationId: string, organizationName: string): Observable<GithubRepository[]>;
+  saveTracked(integrationId: string, data: {
+    providerRepoId: string;
+    fullName: string;
+    name: string;
+    private: boolean;
+    htmlUrl: string;
+    description: string | null;
+    defaultBranch: string;
+  }): Observable<void>;
+  deleteTracked(integrationId: string, providerRepoId: string): Observable<void>;
 }

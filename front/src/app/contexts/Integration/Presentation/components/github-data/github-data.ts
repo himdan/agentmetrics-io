@@ -40,6 +40,8 @@ export class GithubData implements OnInit {
   orgReposLoading = signal<boolean>(false);
   orgReposError: string | null = null;
 
+  savingRepos = new Set<number>();
+
   activeTab: 'profile' | 'orgs' | 'personal-repos' | 'org-repos' = 'profile';
 
   ngOnInit(): void {
@@ -98,6 +100,36 @@ export class GithubData implements OnInit {
     this.orgReposName = orgLogin;
     this.activeTab = 'org-repos';
     this.loadOrganizationRepos();
+  }
+
+  toggleTracked(repo: GithubRepository): void {
+    if (this.savingRepos.has(repo.id)) return;
+
+    this.savingRepos.add(repo.id);
+    const wasTracked = repo.isTracked;
+    repo.isTracked = !wasTracked;
+
+    const obs = wasTracked
+      ? this.integrationService.deleteTracked(this.integrationId, String(repo.id))
+      : this.integrationService.saveTracked(this.integrationId, {
+          providerRepoId: String(repo.id),
+          fullName: repo.fullName,
+          name: repo.name,
+          private: repo.private,
+          htmlUrl: repo.htmlUrl,
+          description: repo.description,
+          defaultBranch: repo.defaultBranch,
+        });
+
+    obs.subscribe({
+      error: () => {
+        repo.isTracked = wasTracked;
+        this.savingRepos.delete(repo.id);
+      },
+      complete: () => {
+        this.savingRepos.delete(repo.id);
+      },
+    });
   }
 
   loadOrganizationRepos(): void {

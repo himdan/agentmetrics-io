@@ -48,6 +48,45 @@ resources:
       connectedAt:
         readable: true
 
+  App\Context\Integration\Domain\TrackedRepository:
+    operations:
+      save_tracked_repository:
+        class: ApiPlatform\Metadata\Post
+        uriTemplate: '/integrations/{integrationId}/tracked-repositories'
+        uriVariables:
+          integrationId:
+            fromClass: App\Context\Integration\Domain\Integration
+            fromProperty: id
+        input: App\Context\Integration\Infrastructure\ApiPlatform\Dto\SaveTrackedRepositoryRequest
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\SaveTrackedRepositoryProcessor
+        read: false
+        output: false
+      delete_tracked_repository:
+        class: ApiPlatform\Metadata\Delete
+        uriTemplate: '/integrations/{integrationId}/tracked-repositories/{providerRepoId}'
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\TrackedRepositoryProvider
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\DeleteTrackedRepositoryProcessor
+    properties:
+      id:
+        identifier: true
+        readable: true
+      providerRepoId:
+        readable: true
+      fullName:
+        readable: true
+      name:
+        readable: true
+      isPrivate:
+        readable: true
+      htmlUrl:
+        readable: true
+      description:
+        readable: true
+      defaultBranch:
+        readable: true
+      createdAt:
+        readable: true
+
   App\Context\Integration\Domain\OAuthState:
     operations:
       github_authorize:

@@ -69,4 +69,27 @@ export class HttpIntegrationService implements IntegrationRepository {
       headers,
     });
   }
+
+  saveTracked(integrationId: string, data: {
+    providerRepoId: string;
+    fullName: string;
+    name: string;
+    private: boolean;
+    htmlUrl: string;
+    description: string | null;
+    defaultBranch: string;
+  }): Observable<void> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post<void>(
+      `${this.baseUrl}/integrations/${integrationId}/tracked-repositories`,
+      data,
+      { headers },
+    );
+  }
+
+  deleteTracked(integrationId: string, providerRepoId: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.baseUrl}/integrations/${integrationId}/tracked-repositories/${providerRepoId}`,
+    );
+  }
 }

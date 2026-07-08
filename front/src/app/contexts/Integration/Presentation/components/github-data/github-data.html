@@ -142,19 +142,30 @@
         @if (repos.length > 0) {
           <ul class="repos-list">
             @for (repo of repos; track repo.id) {
-              <li class="repo-item">
-                <div class="repo-item__top">
-                  <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
-                    {{ repo.fullName }}
-                  </a>
-                  <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
-                    {{ repo.private ? 'Private' : 'Public' }}
-                  </span>
-                </div>
-                @if (repo.description) {
-                  <p class="repo-item__desc">{{ repo.description }}</p>
-                }
-                <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+              <li class="repo-item" [class.repo-item--disabled]="savingRepos.has(repo.id)">
+                <label class="repo-item__label">
+                  <input
+                    type="checkbox"
+                    class="repo-item__check"
+                    [checked]="repo.isTracked"
+                    [disabled]="savingRepos.has(repo.id)"
+                    (change)="toggleTracked(repo)"
+                  />
+                  <div class="repo-item__body">
+                    <div class="repo-item__top">
+                      <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
+                        {{ repo.fullName }}
+                      </a>
+                      <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
+                        {{ repo.private ? 'Private' : 'Public' }}
+                      </span>
+                    </div>
+                    @if (repo.description) {
+                      <p class="repo-item__desc">{{ repo.description }}</p>
+                    }
+                    <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+                  </div>
+                </label>
               </li>
             }
           </ul>
@@ -186,19 +197,30 @@
         @if (orgRepos.length > 0) {
           <ul class="repos-list">
             @for (repo of orgRepos; track repo.id) {
-              <li class="repo-item">
-                <div class="repo-item__top">
-                  <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
-                    {{ repo.fullName }}
-                  </a>
-                  <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
-                    {{ repo.private ? 'Private' : 'Public' }}
-                  </span>
-                </div>
-                @if (repo.description) {
-                  <p class="repo-item__desc">{{ repo.description }}</p>
-                }
-                <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+              <li class="repo-item" [class.repo-item--disabled]="savingRepos.has(repo.id)">
+                <label class="repo-item__label">
+                  <input
+                    type="checkbox"
+                    class="repo-item__check"
+                    [checked]="repo.isTracked"
+                    [disabled]="savingRepos.has(repo.id)"
+                    (change)="toggleTracked(repo)"
+                  />
+                  <div class="repo-item__body">
+                    <div class="repo-item__top">
+                      <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
+                        {{ repo.fullName }}
+                      </a>
+                      <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
+                        {{ repo.private ? 'Private' : 'Public' }}
+                      </span>
+                    </div>
+                    @if (repo.description) {
+                      <p class="repo-item__desc">{{ repo.description }}</p>
+                    }
+                    <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+                  </div>
+                </label>
               </li>
             }
           </ul>

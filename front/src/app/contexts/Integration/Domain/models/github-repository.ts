@@ -6,4 +6,5 @@ export interface GithubRepository {
   htmlUrl: string;
   description: string | null;
   defaultBranch: string;
+  isTracked: boolean;
 }
