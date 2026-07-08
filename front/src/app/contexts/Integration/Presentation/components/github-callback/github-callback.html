@@ -1,0 +1,16 @@
+<div class="callback">
+  @if (status === 'processing') {
+    <p>Connecting GitHub organization...</p>
+    <div class="spinner"></div>
+  }
+
+  @if (status === 'success') {
+    <p class="success">GitHub organization connected successfully!</p>
+    <p>Redirecting to dashboard...</p>
+  }
+
+  @if (status === 'error') {
+    <p class="error">Failed to connect GitHub organization. The authorization code may be expired or invalid.</p>
+    <a routerLink="/dashboard" class="btn-back">Back to Dashboard</a>
+  }
+</div>

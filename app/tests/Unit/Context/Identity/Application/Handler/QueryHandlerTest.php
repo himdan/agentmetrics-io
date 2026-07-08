@@ -14,7 +14,6 @@ use App\Context\Identity\Domain\OrganizationMemberRepositoryInterface;
 use App\Context\Identity\Domain\OrganizationMemberRole;
 use App\Context\Identity\Domain\OrganizationRepositoryInterface;
 use App\Context\Identity\Domain\User;
-use App\Context\Identity\Domain\UserRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 
 class QueryHandlerTest extends TestCase

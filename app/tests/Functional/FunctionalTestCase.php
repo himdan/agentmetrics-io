@@ -2,7 +2,6 @@
 
 namespace App\Tests\Functional;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -31,7 +30,7 @@ abstract class FunctionalTestCase extends WebTestCase
         $connection->executeStatement('SET session_replication_role = replica;');
         foreach ($tables as $table) {
             if ('doctrine_migration_versions' !== $table) {
-                $connection->executeStatement('TRUNCATE TABLE ' . $connection->quoteIdentifier($table) . ' CASCADE;');
+                $connection->executeStatement('TRUNCATE TABLE '.$connection->quoteIdentifier($table).' CASCADE;');
             }
         }
         $connection->executeStatement('SET session_replication_role = DEFAULT;');

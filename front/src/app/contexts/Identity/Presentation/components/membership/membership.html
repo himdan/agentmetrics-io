@@ -9,13 +9,18 @@
     <li class="membership__item">
       @if(m.organization|irisResolve|async; as organization){
       <span class="membership__name">{{ organization.name }}</span>
-      }
+
       <span class="membership__role membership__role--{{ m.role }}">{{ m.role }}</span>
+        @if (actionsTemplate) {
+          <ng-template [ngTemplateOutlet]="actionsTemplate"
+                      [ngTemplateOutletContext]="{ $implicit: organization }" />
+        }
+
+      }
     </li>
     }
 
   </ul>
   }
-
 
 </section>

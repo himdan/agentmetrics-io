@@ -1,0 +1,232 @@
+<app-page-layout>
+  <div slot="top">
+    <a routerLink="/integrations/github" class="back-link">&larr; Back to Integrations</a>
+  </div>
+  <div slot="main">
+    <div class="tabs">
+    <button
+      type="button"
+      class="tabs__btn"
+      [class.tabs__btn--active]="activeTab === 'profile'"
+      (click)="activeTab = 'profile'"
+    >Profile</button>
+    <button
+      type="button"
+      class="tabs__btn"
+      [class.tabs__btn--active]="activeTab === 'orgs'"
+      (click)="activeTab = 'orgs'"
+    >Organizations</button>
+    <button
+      type="button"
+      class="tabs__btn"
+      [class.tabs__btn--active]="activeTab === 'personal-repos'"
+      (click)="activeTab = 'personal-repos'"
+    >Personal Repos</button>
+    <button
+      type="button"
+      class="tabs__btn"
+      [class.tabs__btn--active]="activeTab === 'org-repos'"
+      (click)="activeTab = 'org-repos'"
+    >Org Repos</button>
+  </div>
+
+  <div class="tab-content">
+    @if (activeTab === 'profile') {
+      <div class="github-data__section">
+        @if (profileError) {
+          <p class="github-data__error">{{ profileError }}</p>
+        }
+
+        @if (profileLoading$()) {
+          <p class="github-data__loading">Loading profile...</p>
+        }
+
+        @if (profile) {
+          <div class="profile-card">
+            <img [src]="profile.avatarUrl" alt="Avatar" class="profile-card__avatar" />
+
+            <div class="profile-card__header">
+              <span class="profile-card__login">{{ profile.login }}</span>
+              @if (profile.name) {
+                <span class="profile-card__name">{{ profile.name }}</span>
+              }
+            </div>
+
+            @if (profile.bio) {
+              <p class="profile-card__bio">{{ profile.bio }}</p>
+            }
+
+            <dl class="profile-card__details">
+              @if (profile.email) {
+                <div class="profile-card__detail">
+                  <dt>Email</dt>
+                  <dd>{{ profile.email }}</dd>
+                </div>
+              }
+              @if (profile.company) {
+                <div class="profile-card__detail">
+                  <dt>Company</dt>
+                  <dd>{{ profile.company }}</dd>
+                </div>
+              }
+              @if (profile.location) {
+                <div class="profile-card__detail">
+                  <dt>Location</dt>
+                  <dd>{{ profile.location }}</dd>
+                </div>
+              }
+            </dl>
+
+            <div class="profile-card__stats">
+              <div class="stat">
+                <span class="stat__value">{{ profile.publicRepos }}</span>
+                <span class="stat__label">Repos</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{{ profile.publicGists }}</span>
+                <span class="stat__label">Gists</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{{ profile.followers }}</span>
+                <span class="stat__label">Followers</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value">{{ profile.following }}</span>
+                <span class="stat__label">Following</span>
+              </div>
+            </div>
+
+            <p class="profile-card__dates">
+              Joined {{ profile.createdAt | date:'mediumDate' }}
+            </p>
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'orgs') {
+      <div class="github-data__section">
+        @if (orgsError) {
+          <p class="github-data__error">{{ orgsError }}</p>
+        }
+
+        @if (orgsLoading$()) {
+          <p class="github-data__loading">Loading organizations...</p>
+        }
+
+        @if (organizations.length > 0) {
+          <div class="orgs-grid">
+            @for (org of organizations; track org.id) {
+              <div class="org-card" (click)="selectOrg(org.login)">
+                <img [src]="org.avatarUrl" alt="{{ org.login }}" class="org-card__avatar" />
+                <span class="org-card__login">{{ org.login }}</span>
+              </div>
+            }
+          </div>
+        } @else if (!orgsLoading && !orgsError) {
+          <p class="github-data__empty">No organizations found.</p>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'personal-repos') {
+      <div class="github-data__section">
+        @if (reposError) {
+          <p class="github-data__error">{{ reposError }}</p>
+        }
+
+        @if (reposLoading$()) {
+          <p class="github-data__loading">Loading repositories...</p>
+        }
+
+        @if (repos.length > 0) {
+          <ul class="repos-list">
+            @for (repo of repos; track repo.id) {
+              <li class="repo-item" [class.repo-item--disabled]="savingRepos.has(repo.id)">
+                <label class="repo-item__label">
+                  <input
+                    type="checkbox"
+                    class="repo-item__check"
+                    [checked]="repo.isTracked"
+                    [disabled]="savingRepos.has(repo.id)"
+                    (change)="toggleTracked(repo)"
+                  />
+                  <div class="repo-item__body">
+                    <div class="repo-item__top">
+                      <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
+                        {{ repo.fullName }}
+                      </a>
+                      <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
+                        {{ repo.private ? 'Private' : 'Public' }}
+                      </span>
+                    </div>
+                    @if (repo.description) {
+                      <p class="repo-item__desc">{{ repo.description }}</p>
+                    }
+                    <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+                  </div>
+                </label>
+              </li>
+            }
+          </ul>
+        } @else if (!reposLoading && !reposError) {
+          <p class="github-data__empty">No repositories found.</p>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'org-repos') {
+      <div class="github-data__section">
+        <div class="org-repos__search">
+          <input
+            type="text"
+            [(ngModel)]="orgReposName"
+            placeholder="Organization name (e.g. symfony)"
+            class="org-repos__input"
+            (keyup.enter)="loadOrganizationRepos()"
+          />
+          <button type="button" class="org-repos__load" (click)="loadOrganizationRepos()" [disabled]="orgReposLoading()">
+            {{ orgReposLoading() ? 'Loading...' : 'Load' }}
+          </button>
+        </div>
+
+        @if (orgReposError) {
+          <p class="github-data__error">{{ orgReposError }}</p>
+        }
+
+        @if (orgRepos.length > 0) {
+          <ul class="repos-list">
+            @for (repo of orgRepos; track repo.id) {
+              <li class="repo-item" [class.repo-item--disabled]="savingRepos.has(repo.id)">
+                <label class="repo-item__label">
+                  <input
+                    type="checkbox"
+                    class="repo-item__check"
+                    [checked]="repo.isTracked"
+                    [disabled]="savingRepos.has(repo.id)"
+                    (change)="toggleTracked(repo)"
+                  />
+                  <div class="repo-item__body">
+                    <div class="repo-item__top">
+                      <a [href]="repo.htmlUrl" target="_blank" rel="noopener" class="repo-item__name">
+                        {{ repo.fullName }}
+                      </a>
+                      <span class="repo-item__badge" [class.repo-item__badge--private]="repo.private">
+                        {{ repo.private ? 'Private' : 'Public' }}
+                      </span>
+                    </div>
+                    @if (repo.description) {
+                      <p class="repo-item__desc">{{ repo.description }}</p>
+                    }
+                    <span class="repo-item__branch">{{ repo.defaultBranch }}</span>
+                  </div>
+                </label>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</div>
+</app-page-layout>
