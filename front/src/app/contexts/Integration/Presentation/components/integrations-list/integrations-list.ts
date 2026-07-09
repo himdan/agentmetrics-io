@@ -1,6 +1,6 @@
 import { Component, inject, Input, OnInit, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpIntegrationService } from '../../../Infrastructure/services/http-integration.service';
 import type { Integration } from '../../../Domain/models/integration';
 
@@ -12,14 +12,22 @@ import type { Integration } from '../../../Domain/models/integration';
 })
 export class IntegrationsList implements OnInit {
   private readonly integrationService = inject(HttpIntegrationService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   @Input({ required: true }) organizationId!: string;
 
   integrations: Integration[] = [];
   loading = signal(false);
   error: string | null = null;
+  showReconnectedToast = signal(false);
 
   ngOnInit(): void {
+    if (this.route.snapshot.queryParams['reconnected']) {
+      this.showReconnectedToast.set(true);
+      this.router.navigate([], { queryParams: { reconnected: null }, queryParamsHandling: 'merge' });
+      setTimeout(() => this.showReconnectedToast.set(false), 5000);
+    }
     this.load();
   }
 
@@ -45,6 +53,18 @@ export class IntegrationsList implements OnInit {
       },
       error: () => {
         this.error = 'Failed to start GitHub authorization.';
+      },
+    });
+  }
+
+  reconnect(integration: Integration): void {
+    console.log("here integration %o", integration.organizationId)
+    this.integrationService.reauthorize(integration.organizationId.value, integration.id).subscribe({
+      next: (result) => {
+        window.location.href = result.redirectUrl;
+      },
+      error: () => {
+        this.error = 'Failed to start reconnection.';
       },
     });
   }

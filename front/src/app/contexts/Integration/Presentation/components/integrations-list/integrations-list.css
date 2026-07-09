@@ -105,6 +105,23 @@
   background: oklch(45% 0.274 263.83);
 }
 
+.integrations__reconnect {
+  padding: 0.25rem 0.75rem;
+  background: transparent;
+  color: oklch(51.01% 0.274 263.83);
+  border: 1px solid oklch(51.01% 0.274 263.83);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.integrations__reconnect:hover {
+  background: oklch(51.01% 0.274 263.83);
+  color: #fff;
+}
+
 .integrations__disconnect {
   padding: 0.25rem 0.75rem;
   background: transparent;
@@ -119,4 +136,28 @@
 
 .integrations__disconnect:hover {
   background: oklch(95% 0.05 30);
+}
+
+.integrations__toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: oklch(60% 0.2 150);
+  color: #fff;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.integrations__toast-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.125rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
 }

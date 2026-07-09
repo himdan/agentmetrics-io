@@ -1,6 +1,13 @@
 <section class="integrations">
   <h2>Integrations</h2>
 
+  @if (showReconnectedToast()) {
+    <div class="integrations__toast" (click)="showReconnectedToast.set(false)">
+      <span>Integration reconnected successfully.</span>
+      <button class="integrations__toast-close">&times;</button>
+    </div>
+  }
+
   @if (error) {
     <p class="integrations__error">{{ error }}</p>
   }
@@ -22,6 +29,9 @@
           
           <div class="integrations__actions">
             <a [routerLink]="['/integrations/github', integration.id ,'detail']" class="integrations__view">View Data</a>
+            <button type="button" class="integrations__reconnect" (click)="reconnect(integration)">
+              Reconnect
+            </button>
             <button type="button" class="integrations__disconnect" (click)="disconnect(integration.id)">
               Disconnect
             </button>
