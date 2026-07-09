@@ -23,4 +23,5 @@ export interface IntegrationRepository {
     defaultBranch: string;
   }): Observable<void>;
   deleteTracked(integrationId: string, providerRepoId: string): Observable<void>;
+  reauthorize(organizationId: string, integrationId: string): Observable<{ redirectUrl: string; state: string }>;
 }

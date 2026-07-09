@@ -9,15 +9,21 @@ class OAuthState
 {
     private UuidV7 $id;
     private OrganizationId $organizationId;
+    private ?UuidV7 $integrationId;
     private string $state;
     private \DateTimeImmutable $expiresAt;
 
-    public function __construct(OrganizationId $organizationId, string $state, \DateTimeImmutable $expiresAt)
-    {
+    public function __construct(
+        OrganizationId $organizationId,
+        string $state,
+        \DateTimeImmutable $expiresAt,
+        ?UuidV7 $integrationId = null,
+    ) {
         $this->id = new UuidV7();
         $this->organizationId = $organizationId;
         $this->state = $state;
         $this->expiresAt = $expiresAt;
+        $this->integrationId = $integrationId;
     }
 
     public function getId(): UuidV7
@@ -28,6 +34,11 @@ class OAuthState
     public function getOrganizationId(): OrganizationId
     {
         return $this->organizationId;
+    }
+
+    public function getIntegrationId(): ?UuidV7
+    {
+        return $this->integrationId;
     }
 
     public function getState(): string

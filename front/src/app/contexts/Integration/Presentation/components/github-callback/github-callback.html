@@ -5,8 +5,8 @@
   }
 
   @if (status === 'success') {
-    <p class="success">GitHub organization connected successfully!</p>
-    <p>Redirecting to dashboard...</p>
+    <p class="success">GitHub {{ action === 'reconnect' ? 'reconnected' : 'organization connected' }} successfully!</p>
+    <p>Redirecting...</p>
   }
 
   @if (status === 'error') {

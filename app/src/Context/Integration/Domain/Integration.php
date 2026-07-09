@@ -76,6 +76,16 @@ class Integration
         $this->webhookSecret = $secret;
     }
 
+    public function setScopes(string $scopes): void
+    {
+        $this->scopes = $scopes;
+    }
+
+    public function touchConnectedAt(): void
+    {
+        $this->connectedAt = new \DateTimeImmutable();
+    }
+
     public function disconnect(): void
     {
         $this->oauthToken = new OAuthToken('');
