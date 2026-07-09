@@ -7,6 +7,7 @@
     <entity name="App\Context\Integration\Domain\OAuthState" table="integration_oauth_state">
         <id name="id" type="uuid_v7" column="id"/>
         <embedded name="organizationId" class="App\Shared\Domain\OrganizationId" use-column-prefix="false"/>
+        <field name="integrationId" type="uuid_v7" column="integration_id" nullable="true"/>
         <field name="state" type="string" column="state" length="128"/>
         <field name="expiresAt" type="datetime_immutable" column="expires_at"/>
         <indexes>

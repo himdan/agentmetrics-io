@@ -92,4 +92,11 @@ export class HttpIntegrationService implements IntegrationRepository {
       `${this.baseUrl}/integrations/${integrationId}/tracked-repositories/${providerRepoId}`,
     );
   }
+
+  reauthorize(organizationId:string, integrationId: string): Observable<{ redirectUrl: string; state: string }> {
+    return this.http.post<{ redirectUrl: string; state: string }>(
+      `${this.baseUrl}/oauth_states/github/authorize`,
+      { organizationId, integrationId },
+    );
+  }
 }

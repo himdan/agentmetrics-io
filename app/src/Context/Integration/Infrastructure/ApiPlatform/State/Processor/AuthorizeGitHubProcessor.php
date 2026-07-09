@@ -25,8 +25,9 @@ class AuthorizeGitHubProcessor implements ProcessorInterface
         \assert($data instanceof AuthorizeRequest);
 
         $organizationId = new UuidV7($data->organizationId);
+        $integrationId = null !== $data->integrationId ? new UuidV7($data->integrationId) : null;
 
-        $result = $this->handle(new AuthorizeGitHubCommand($organizationId));
+        $result = $this->handle(new AuthorizeGitHubCommand($organizationId, $integrationId));
 
         return new class($result['redirect_url'], $result['state']) {
             public function __construct(
