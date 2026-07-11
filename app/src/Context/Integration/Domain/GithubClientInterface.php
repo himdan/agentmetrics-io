@@ -29,4 +29,27 @@ interface GithubClientInterface
      * @throws \RuntimeException
      */
     public function getOrganizationRepos(string $accessToken, string $organizationName): array;
+
+    /**
+     * @param array<string, mixed> $variables
+     *
+     * @return array<string, mixed>
+     *
+     * @throws \RuntimeException
+     */
+    public function graphql(string $accessToken, string $query, array $variables = []): array;
+
+    /**
+     * @return GithubProject[]
+     *
+     * @throws \RuntimeException
+     */
+    public function getProjects(string $accessToken, string $owner, string $repo): array;
+
+    /**
+     * @return GithubProjectItem[]
+     *
+     * @throws \RuntimeException
+     */
+    public function getProjectItems(string $accessToken, string $projectNodeId, ?string $repoName = null): array;
 }
