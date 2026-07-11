@@ -4,6 +4,8 @@ namespace App\Context\Integration\Infrastructure\Github;
 
 use App\Context\Integration\Domain\GithubClientInterface;
 use App\Context\Integration\Domain\GithubOrganization;
+use App\Context\Integration\Domain\GithubProject;
+use App\Context\Integration\Domain\GithubProjectItem;
 use App\Context\Integration\Domain\GithubRepository;
 use App\Context\Integration\Domain\GithubUserProfile;
 use Symfony\Component\HttpFoundation\Exception\JsonException;
@@ -91,6 +93,131 @@ class GithubApiClient implements GithubClientInterface
             description: $repo['description'] ?? null,
             defaultBranch: $repo['default_branch'] ?? 'main',
         ), $data);
+    }
+
+    public function graphql(string $accessToken, string $query, array $variables = []): array
+    {
+        $response = $this->httpClient->request('POST', self::BASE_URL.'/graphql', [
+            'headers' => [
+                'Accept' => 'application/vnd.github+json',
+                'Authorization' => 'Bearer '.$accessToken,
+                'X-GitHub-Api-Version' => '2022-11-28',
+            ],
+            'json' => [
+                'query' => $query,
+                'variables' => $variables,
+            ],
+        ]);
+
+        $data = $response->toArray();
+
+        if (isset($data['errors']) && \is_array($data['errors']) && \count($data['errors']) > 0) {
+            throw new \RuntimeException('GitHub GraphQL error: '.($data['errors'][0]['message'] ?? 'Unknown error'));
+        }
+
+        return $data;
+    }
+
+    /**
+     * @return GithubProject[]
+     */
+    public function getProjects(string $accessToken, string $owner, string $repo): array
+    {
+        $query = <<<'GRAPHQL'
+        query($owner: String!, $repo: String!) {
+            repository(owner: $owner, name: $repo) {
+                projectsV2(first: 20) {
+                    nodes {
+                        id
+                        number
+                        title
+                        shortDescription
+                        closed
+                        url
+                        updatedAt
+                    }
+                }
+            }
+        }
+        GRAPHQL;
+
+        $data = $this->graphql($accessToken, $query, [
+            'owner' => $owner,
+            'repo' => $repo,
+        ]);
+
+        $projects = $data['data']['repository']['projectsV2']['nodes'] ?? [];
+
+        return array_map(fn (array $node) => new GithubProject(
+            id: $node['id'],
+            number: $node['number'],
+            title: $node['title'],
+            shortDescription: $node['shortDescription'] ?? null,
+            closed: $node['closed'],
+            url: $node['url'],
+            updatedAt: $node['updatedAt'],
+        ), $projects);
+    }
+
+    /**
+     * @return GithubProjectItem[]
+     */
+    public function getProjectItems(string $accessToken, string $projectNodeId, ?string $repoName = null): array
+    {
+        $itemsFilter = '';
+        if (null !== $repoName && '' !== $repoName) {
+            $itemsFilter = ', query: "repo:\\"'.$repoName.'\\""';
+        }
+
+        $query = <<<GRAPHQL
+        query(\$id: ID!) {
+            node(id: \$id) {
+                ... on ProjectV2 {
+                    items(first: 100{$itemsFilter}) {
+                        nodes {
+                            id
+                            content {
+                                ... on Issue {
+                                    title
+                                    number
+                                    url
+                                    state
+                                    repository { nameWithOwner }
+                                }
+                                ... on PullRequest {
+                                    title
+                                    number
+                                    url
+                                    state
+                                    repository { nameWithOwner }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        GRAPHQL;
+
+        $data = $this->graphql($accessToken, $query, [
+            'id' => $projectNodeId,
+        ]);
+
+        $items = $data['data']['node']['items']['nodes'] ?? [];
+
+        return array_map(function (array $node) {
+            $content = $node['content'];
+
+            return new GithubProjectItem(
+                id: $node['id'],
+                contentType: $content['__typename'] ?? 'Unknown',
+                title: $content['title'] ?? '',
+                number: $content['number'] ?? 0,
+                url: $content['url'] ?? '',
+                state: $content['state'] ?? 'OPEN',
+                repoName: $content['repository']['nameWithOwner'] ?? '',
+            );
+        }, $items);
     }
 
     /**

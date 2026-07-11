@@ -37,6 +37,18 @@ resources:
         output: App\Context\Integration\Domain\GithubRepository
         provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubPersonalReposProvider
         pagination_enabled: false
+      github_projects:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/integrations/{id}/github/projects'
+        output: App\Context\Integration\Domain\GithubProject
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubProjectsProvider
+        pagination_enabled: false
+      github_project_items:
+        class: ApiPlatform\Metadata\GetCollection
+        uriTemplate: '/integrations/{id}/github/projects/items'
+        output: App\Context\Integration\Domain\GithubProjectItem
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\GetGithubProjectItemsProvider
+        pagination_enabled: false
     properties:
       id:
         identifier: true
@@ -83,6 +95,35 @@ resources:
       description:
         readable: true
       defaultBranch:
+        readable: true
+      createdAt:
+        readable: true
+
+  App\Context\Integration\Domain\TrackedProject:
+    operations:
+      save_tracked_project:
+        class: ApiPlatform\Metadata\Post
+        uriTemplate: '/integrations/{integrationId}/tracked-projects'
+        uriVariables:
+          integrationId:
+            fromClass: App\Context\Integration\Domain\Integration
+            fromProperty: id
+        input: App\Context\Integration\Infrastructure\ApiPlatform\Dto\SaveTrackedProjectRequest
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\SaveTrackedProjectProcessor
+        read: false
+        output: false
+      delete_tracked_project:
+        class: ApiPlatform\Metadata\Delete
+        uriTemplate: '/integrations/{integrationId}/tracked-projects/{providerProjectId}'
+        provider: App\Context\Integration\Infrastructure\ApiPlatform\State\Provider\TrackedProjectProvider
+        processor: App\Context\Integration\Infrastructure\ApiPlatform\State\Processor\DeleteTrackedProjectProcessor
+    properties:
+      id:
+        identifier: true
+        readable: true
+      providerProjectId:
+        readable: true
+      title:
         readable: true
       createdAt:
         readable: true

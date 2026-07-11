@@ -20,6 +20,9 @@ services:
     App\Context\Integration\Domain\TrackedRepositoryRepositoryInterface:
         alias: App\Context\Integration\Infrastructure\Repository\DoctrineTrackedRepositoryRepository
 
+    App\Context\Integration\Domain\TrackedProjectRepositoryInterface:
+        alias: App\Context\Integration\Infrastructure\Repository\DoctrineTrackedProjectRepository
+
     _defaults:
         autowire: true
         autoconfigure: true
