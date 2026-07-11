@@ -3,6 +3,8 @@ import type { Integration } from '../models/integration';
 import type { GithubUserProfile } from '../models/github-user-profile';
 import type { GithubOrganization } from '../models/github-organization';
 import type { GithubRepository } from '../models/github-repository';
+import type { GithubProject } from '../models/github-project';
+import type { GithubProjectItem } from '../models/github-project-item';
 
 export interface IntegrationRepository {
   list(organizationId: string): Observable<Integration[]>;
@@ -24,4 +26,8 @@ export interface IntegrationRepository {
   }): Observable<void>;
   deleteTracked(integrationId: string, providerRepoId: string): Observable<void>;
   reauthorize(organizationId: string, integrationId: string): Observable<{ redirectUrl: string; state: string }>;
+  getProjects(integrationId: string, owner: string, repo: string): Observable<GithubProject[]>;
+  getProjectItems(integrationId: string, projectNodeId: string, repoName?: string): Observable<GithubProjectItem[]>;
+  saveTrackedProject(integrationId: string, data: { providerProjectId: string; title: string }): Observable<void>;
+  deleteTrackedProject(integrationId: string, providerProjectId: string): Observable<void>;
 }

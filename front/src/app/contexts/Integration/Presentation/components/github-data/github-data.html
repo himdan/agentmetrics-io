@@ -28,6 +28,12 @@
       [class.tabs__btn--active]="activeTab === 'org-repos'"
       (click)="activeTab = 'org-repos'"
     >Org Repos</button>
+    <button
+      type="button"
+      class="tabs__btn"
+      [class.tabs__btn--active]="activeTab === 'projects'"
+      (click)="activeTab = 'projects'"
+    >Projects</button>
   </div>
 
   <div class="tab-content">
@@ -224,6 +230,119 @@
               </li>
             }
           </ul>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'projects') {
+      <div class="github-data__section">
+        @if (showItemsProjectId) {
+          <button type="button" class="projects__back" (click)="backToProjects()">&larr; Back to projects</button>
+
+          <div class="org-repos__search">
+            <input
+              type="text"
+              [(ngModel)]="projectItemsRepoFilter"
+              placeholder="Filter by repo (e.g. owner/repo)"
+              class="org-repos__input"
+              (keyup.enter)="loadProjectItems()"
+            />
+            <button type="button" class="org-repos__load" (click)="loadProjectItems()" [disabled]="projectItemsLoading()">
+              {{ projectItemsLoading() ? 'Loading...' : 'Filter' }}
+            </button>
+          </div>
+
+          @if (projectItemsError) {
+            <p class="github-data__error">{{ projectItemsError }}</p>
+          }
+
+          @if (projectItemsLoading()) {
+            <p class="github-data__loading">Loading project items...</p>
+          }
+
+          @if (projectItems.length > 0) {
+            <ul class="repos-list">
+              @for (item of projectItems; track item.id) {
+                <li class="repo-item">
+                  <div class="repo-item__label">
+                    <div class="repo-item__body">
+                      <div class="repo-item__top">
+                        <span class="project-item__type">{{ item.contentType === 'Issue' ? '[Issue]' : '[PR]' }}</span>
+                        <a [href]="item.url" target="_blank" rel="noopener" class="repo-item__name">
+                          {{ item.title }}
+                        </a>
+                        <span class="project-item__number">#{{ item.number }}</span>
+                        <span class="project-item__badge" [class.project-item__badge--open]="item.state === 'OPEN'"
+                              [class.project-item__badge--closed]="item.state === 'CLOSED'"
+                              [class.project-item__badge--merged]="item.state === 'MERGED'">
+                          {{ item.state }}
+                        </span>
+                      </div>
+                      <span class="repo-item__branch">{{ item.repoName }}</span>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        } @else {
+          <div class="org-repos__search">
+            <input
+              type="text"
+              [(ngModel)]="projectsOwner"
+              placeholder="Owner (e.g. my-org)"
+              class="org-repos__input"
+              (keyup.enter)="loadProjects()"
+            />
+            <input
+              type="text"
+              [(ngModel)]="projectsRepo"
+              placeholder="Repository name (e.g. my-repo)"
+              class="org-repos__input"
+              (keyup.enter)="loadProjects()"
+            />
+            <button type="button" class="org-repos__load" (click)="loadProjects()" [disabled]="projectsLoading()">
+              {{ projectsLoading() ? 'Loading...' : 'Load' }}
+            </button>
+          </div>
+
+          @if (projectsError) {
+            <p class="github-data__error">{{ projectsError }}</p>
+          }
+
+          @if (projects.length > 0) {
+            <ul class="repos-list">
+              @for (project of projects; track project.id) {
+                <li class="repo-item" [class.repo-item--disabled]="savingProjects.has(project.id)">
+                  <div class="repo-item__label">
+                    <input
+                      type="checkbox"
+                      class="repo-item__check"
+                      [checked]="project.isTracked"
+                      [disabled]="savingProjects.has(project.id)"
+                      (change)="toggleTrackedProject(project)"
+                    />
+                    <div class="repo-item__body">
+                      <div class="repo-item__top">
+                        <span class="repo-item__name">{{ project.title }}</span>
+                        <span class="project-item__number">#{{ project.number }}</span>
+                        <span class="project-item__badge" [class.project-item__badge--closed]="project.closed"
+                              [class.project-item__badge--open]="!project.closed">
+                          {{ project.closed ? 'Closed' : 'Open' }}
+                        </span>
+                      </div>
+                      @if (project.shortDescription) {
+                        <p class="repo-item__desc">{{ project.shortDescription }}</p>
+                      }
+                      <button type="button" class="projects__view-items" (click)="viewItems(project)">View Items</button>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else if (!projectsLoading() && !projectsError) {
+            <p class="github-data__empty">Enter an owner and repository name to load projects.</p>
+          }
         }
       </div>
     }

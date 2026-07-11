@@ -7,6 +7,8 @@ import { HttpIntegrationService } from '../../../Infrastructure/services/http-in
 import type { GithubUserProfile } from '../../../Domain/models/github-user-profile';
 import type { GithubOrganization } from '../../../Domain/models/github-organization';
 import type { GithubRepository } from '../../../Domain/models/github-repository';
+import type { GithubProject } from '../../../Domain/models/github-project';
+import type { GithubProjectItem } from '../../../Domain/models/github-project-item';
 
 @Component({
   selector: 'app-github-data',
@@ -42,7 +44,19 @@ export class GithubData implements OnInit {
 
   savingRepos = new Set<number>();
 
-  activeTab: 'profile' | 'orgs' | 'personal-repos' | 'org-repos' = 'profile';
+  projectsOwner = '';
+  projectsRepo = '';
+  projects: GithubProject[] = [];
+  projectsLoading = signal<boolean>(false);
+  projectsError: string | null = null;
+  savingProjects = new Set<string>();
+  showItemsProjectId: string | null = null;
+  projectItems: GithubProjectItem[] = [];
+  projectItemsLoading = signal<boolean>(false);
+  projectItemsError: string | null = null;
+  projectItemsRepoFilter = '';
+
+  activeTab: 'profile' | 'orgs' | 'personal-repos' | 'org-repos' | 'projects' = 'profile';
 
   ngOnInit(): void {
     this.integrationId = this.route.snapshot.params['integrationId'];
@@ -149,5 +163,88 @@ export class GithubData implements OnInit {
         this.orgReposLoading.set(false);
       },
     });
+  }
+
+  loadProjects(): void {
+    if (!this.projectsOwner.trim() || !this.projectsRepo.trim()) {
+      return;
+    }
+
+    this.projectsLoading.set(true);
+    this.projectsError = null;
+    this.showItemsProjectId = null;
+    this.projectItems = [];
+
+    this.integrationService.getProjects(this.integrationId, this.projectsOwner.trim(), this.projectsRepo.trim()).subscribe({
+      next: (projects) => {
+        this.projects = projects;
+        this.projectsLoading.set(false);
+      },
+      error: () => {
+        this.projectsError = 'Failed to load projects.';
+        this.projectsLoading.set(false);
+      },
+    });
+  }
+
+  toggleTrackedProject(project: GithubProject): void {
+    if (this.savingProjects.has(project.id)) return;
+
+    this.savingProjects.add(project.id);
+    const wasTracked = project.isTracked;
+    project.isTracked = !wasTracked;
+
+    const obs = wasTracked
+      ? this.integrationService.deleteTrackedProject(this.integrationId, project.id)
+      : this.integrationService.saveTrackedProject(this.integrationId, {
+          providerProjectId: project.id,
+          title: project.title,
+        });
+
+    obs.subscribe({
+      error: () => {
+        project.isTracked = wasTracked;
+        this.savingProjects.delete(project.id);
+      },
+      complete: () => {
+        this.savingProjects.delete(project.id);
+      },
+    });
+  }
+
+  viewItems(project: GithubProject): void {
+    this.showItemsProjectId = project.id;
+    this.projectItemsLoading.set(true);
+    this.projectItemsError = null;
+    this.projectItemsRepoFilter = '';
+
+    this.loadProjectItems();
+  }
+
+  loadProjectItems(): void {
+    if (!this.showItemsProjectId) return;
+
+    this.projectItemsLoading.set(true);
+    this.projectItemsError = null;
+
+    const repoName = this.projectItemsRepoFilter.trim() || undefined;
+
+    this.integrationService.getProjectItems(this.integrationId, this.showItemsProjectId, repoName).subscribe({
+      next: (items) => {
+        this.projectItems = items;
+        this.projectItemsLoading.set(false);
+      },
+      error: () => {
+        this.projectItemsError = 'Failed to load project items.';
+        this.projectItemsLoading.set(false);
+      },
+    });
+  }
+
+  backToProjects(): void {
+    this.showItemsProjectId = null;
+    this.projectItems = [];
+    this.projectItemsError = null;
+    this.projectItemsRepoFilter = '';
   }
 }
